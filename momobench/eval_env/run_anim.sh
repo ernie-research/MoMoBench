@@ -6,7 +6,8 @@ set -eu
 EENV=/opt/b3bench/eval_env; SLUG=$1; STEP=${2:-all}
 B=/opt/b3bench
 if [ "$SLUG" = deepseek ]; then ROOT=$B/sampled_cases; else ROOT=$B/model_runs/$SLUG; fi
-JUDGE=${JUDGE:-claude-opus-5-ducc}; PY=${PY:-python3}; JOBS=${ANIM_JOBS:-4}
+JUDGE=${JUDGE:-deepseek-v4.1-flash-1017}; PY=${PY:-python3}; JOBS=${ANIM_JOBS:-4}
+VOTES=${MOMOBENCH_VOTES:-${B3_VOTES:-5}}; WORKERS=${MOMOBENCH_WORKERS:-${B3_WORKERS:-4}}
 export LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}"
 cd "$EENV"
 
@@ -39,11 +40,11 @@ fi
 
 if [ "$STEP" = judge ] || [ "$STEP" = all ]; then
   echo "##### anim judge $SLUG $(date +%H:%M:%S)"
-  $PY "$EENV/anim_judge.py" --slug "$SLUG" --root "$ROOT" --model "$JUDGE" --votes 5 --workers 4
+  $PY "$EENV/anim_judge.py" --slug "$SLUG" --root "$ROOT" --model "$JUDGE" --votes "$VOTES" --workers "$WORKERS"
   # 逐条检查 (rubric.anim_checks); rubric 里没有 anim_checks 的题不会触发该步, 旧题库口径不变
   if grep -q '"anim_checks"' "$EENV/rubric.json"; then
     echo "##### anim check judge $SLUG $(date +%H:%M:%S)"
-    $PY "$EENV/anim_check_judge.py" --slug "$SLUG" --root "$ROOT" --model "$JUDGE" --votes 5 --workers 4
+    $PY "$EENV/anim_check_judge.py" --slug "$SLUG" --root "$ROOT" --model "$JUDGE" --votes "$VOTES" --workers "$WORKERS"
   fi
 fi
 echo "##### ANIM DONE $SLUG $(date +%H:%M:%S)"

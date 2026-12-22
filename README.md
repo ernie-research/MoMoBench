@@ -182,7 +182,17 @@ pip install huggingface_hub
 python scripts/download_dataset.py --out ./data/momobench_tasks
 ```
 
-### 2. Build the Reproducible Verifier Container
+### 2. Format Task Prompts & Generate Submissions
+
+Use `scripts/format_prompt.py` to generate the exact standardized agent prompt (including the Deliverables, Animation, and Blender 5.0.1 tool contract) for any task:
+
+```bash
+python scripts/format_prompt.py --dataset-dir ./data/momobench_tasks --task q00081
+```
+
+Save each task's outputs from your model or agent under `submissions/my_agent/<task_id>/` containing at least `final.blend` and the rendered `.mp4` showcase video.
+
+### 3. Build the Reproducible Verifier Container
 
 The verifier image is pinned to **Blender 5.0.1** with CPU PyTorch, SigLIP-2, and DINOv2 cached locally for offline reproducibility:
 
@@ -190,7 +200,7 @@ The verifier image is pinned to **Blender 5.0.1** with CPU PyTorch, SigLIP-2, an
 docker build -f docker/Dockerfile -t momobench-verifier:latest .
 ```
 
-### 3. Configure a Visual Judge Endpoint
+### 4. Configure a Visual Judge Endpoint
 
 MoMoBench uses an Anthropic Messages API compatible endpoint (`/v1/messages`) for 5-vote visual judging:
 
@@ -201,7 +211,7 @@ export MOMOBENCH_JUDGE_MODEL="deepseek-v4.1-flash-1017"
 export MOMOBENCH_VOTES=5
 ```
 
-### 4. Evaluate Submissions & Summarize Scores
+### 5. Evaluate Submissions & Summarize Scores
 
 Each task submission directory should contain the native `final.blend` project file and accompanying `.mp4` showcase video:
 
@@ -211,6 +221,7 @@ docker run --rm \
   -e MOMOBENCH_JUDGE_BASE_URL \
   -e MOMOBENCH_JUDGE_API_KEY \
   -e MOMOBENCH_JUDGE_MODEL \
+  -e MOMOBENCH_VOTES \
   -v "$(pwd)/data/momobench_tasks/tasks/q00081:/tests/dataset:ro" \
   -v "$(pwd)/submissions/my_agent/q00081:/workspace/exports:ro" \
   -v "$(pwd)/outputs/my_agent/q00081:/logs/verifier" \
@@ -225,7 +236,9 @@ python scripts/run_eval.py \
   --workers 4
 
 # Aggregate results into summary JSON
-python scripts/summarize_results.py --outputs-dir ./outputs/my_agent
+python scripts/summarize_results.py \
+  --outputs-dir ./outputs/my_agent \
+  --dataset-dir ./data/momobench_tasks
 ```
 
 ---
@@ -244,6 +257,7 @@ MoMoBench/
 │   └── requirements-verifier.txt
 ├── scripts/
 │   ├── download_dataset.py        # Download 303 tasks & rubrics from Hugging Face
+│   ├── format_prompt.py           # Render standardized agent prompt for any task ID
 │   ├── run_eval.py                # Single-task or batch evaluation runner
 │   └── summarize_results.py       # Aggregate scored outputs into leaderboard stats
 ├── docs/                          # Static Project Page hosted on GitHub Pages

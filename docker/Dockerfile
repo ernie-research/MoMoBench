@@ -40,10 +40,8 @@ RUN HF_HUB_OFFLINE=0 TRANSFORMERS_OFFLINE=0 HF_HUB_DISABLE_XET=1 /opt/b3venv/bin
 COPY momobench/eval_env/ /opt/b3bench/eval_env/
 RUN ln -s /opt/blender /opt/b3bench/eval_env/blender-5.0.1-linux-x64 \
     && ln -s /opt/b3venv /opt/b3bench/eval_env/venv \
-    && mkdir -p /opt/b3bench/sysroot /opt/b3bench/model_runs /workspace /logs/verifier
+    && mkdir -p /opt/b3bench/sysroot /opt/b3bench/model_runs /tests/dataset /workspace/exports /logs/verifier
 COPY momobench/verify.py /opt/b3bench/verify.py
-COPY test.sh /tests/test.sh
-COPY dataset/ /tests/dataset/
-RUN chmod 755 /tests/test.sh
 WORKDIR /workspace
-CMD ["sleep", "infinity"]
+ENTRYPOINT ["python3", "/opt/b3bench/verify.py"]
+CMD ["--dataset", "/tests/dataset", "--submission", "/workspace/exports", "--output", "/logs/verifier"]

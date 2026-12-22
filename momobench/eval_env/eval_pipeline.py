@@ -331,7 +331,8 @@ id uses lowercase letters + underscores, starts with auto_, and is unique within
 
 def call_text(model, task, user_text, system, retries=2):
     """纯文本(无图)调用, 用于 checkpoint 生成。Anthropic /v1/messages 非流式。"""
-    url = os.environ["MOMOBENCH_JUDGE_BASE_URL"].rstrip("/") + "/v1/messages"
+    base = os.environ["MOMOBENCH_JUDGE_BASE_URL"].rstrip("/")
+    url = base if base.endswith("/messages") else (base + "/messages" if base.endswith("/v1") else base + "/v1/messages")
     sk = os.environ["MOMOBENCH_JUDGE_API_KEY"]
     body = {"model": model, "max_tokens": 3000, "stream": False, "system": system,
             "messages": [{"role": "user", "content": [{"type": "text", "text": user_text}]}],
@@ -340,8 +341,8 @@ def call_text(model, task, user_text, system, retries=2):
     for attempt in range(retries + 1):
         try:
             req = urllib.request.Request(url, data=json.dumps(body).encode(),
-                headers={"Authorization": "Bearer " + sk, "Content-Type": "application/json"})
-            r = urllib.request.urlopen(req, timeout=int(os.environ.get("B3_JUDGE_TIMEOUT", "180")))
+                headers={"Authorization": "Bearer " + sk, "x-api-key": sk, "anthropic-version": "2023-06-01", "Content-Type": "application/json"})
+            r = urllib.request.urlopen(req, timeout=int(os.environ.get("MOMOBENCH_JUDGE_TIMEOUT") or os.environ.get("B3_JUDGE_TIMEOUT", "180")))
             d = json.loads(r.read().decode("utf-8", "ignore"))
             txt = "".join(b.get("text", "") for b in d.get("content", []) if b.get("type") == "text").strip()
             if txt:

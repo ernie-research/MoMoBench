@@ -117,7 +117,8 @@ def stage(ds, blend, task):
 
 def pipeline(cdir, model, submission):
     py = sys.executable
-    votes, workers = os.environ.get("MOMOBENCH_VOTES") or os.environ.get("B3_VOTES", "5"), os.environ.get("B3_WORKERS", "4")
+    votes = os.environ.get("MOMOBENCH_VOTES") or os.environ.get("B3_VOTES", "5")
+    workers = os.environ.get("MOMOBENCH_WORKERS") or os.environ.get("B3_WORKERS", "4")
     # 0) final-state copy (V3.1.4): all static stages judge the scene at its final animation frame.
     #    model_orig.blend stays untouched for the animation stage; if this step fails model.blend stays the original.
     tmp = os.path.join(cdir, "model_final.blend")
@@ -157,7 +158,7 @@ def pipeline(cdir, model, submission):
                         "--votes", votes, "--workers", workers], 4 * 3600)
     # 11-28: 4 h -> 8 h. Heavy scenes (ernie q02453: 3.4 h of 5_anim in V3.1.7, V3.1.8 adds the detail pass) hit 4 h every time
     run("5_anim", ["bash", "run_anim.sh", SLUG, "all"], 8 * 3600,
-        env={"JUDGE": model, "ANIM_ALL": "1", "PY": "python3", "ANIM_JOBS": "1"})
+        env={"JUDGE": model, "MOMOBENCH_VOTES": votes, "MOMOBENCH_WORKERS": workers, "ANIM_ALL": "1", "PY": "python3", "ANIM_JOBS": "1"})
     if sequence_usability:
         run("5a_sequence_usability", usability_cmd, 2 * 3600)
     # 5b) video consistency (V3.1.6): is the delivered mp4 this scene's animation? (needs 5_anim's contact sheets)
@@ -238,7 +239,7 @@ def main():
         # the agent delivered nothing: that IS a score (0), not a verifier failure
         finish_scored(0.0, task_id=qid, reason="no_deliverable",
                       note="no non-empty .blend under %s" % a.submission)
-    model = os.environ.get("MOMOBENCH_JUDGE_MODEL") or os.environ.get("B3_JUDGE_MODEL") or os.environ.get("JUDGE_MODEL") or "claude-opus-5-ducc"
+    model = os.environ.get("MOMOBENCH_JUDGE_MODEL") or os.environ.get("B3_JUDGE_MODEL") or os.environ.get("JUDGE_MODEL") or "deepseek-v4.1-flash-1017"
     for ev in ("MOMOBENCH_JUDGE_BASE_URL", "MOMOBENCH_JUDGE_API_KEY"):
         if not os.environ.get(ev):
             finish_unscored("verifier_misconfigured: missing env " + ev, task_id=qid)

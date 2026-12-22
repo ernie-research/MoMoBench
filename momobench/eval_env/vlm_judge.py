@@ -239,7 +239,8 @@ def call_vlm(model, qid, imgs, user_text, runid, retries=4, system=None,
     排查只能靠猜(实测代理抖一下, 10 题全灭却看不出是网络问题)。
     retries=4 + 指数退避: 代理偶发成片返错(一批 9 次调用 45 秒内全败), 原来 2 次
     退避 2s/5s 跨不过这种窗口, 等于让一次代理抖动否掉整个模型的评测。"""
-    url = os.environ["MOMOBENCH_JUDGE_BASE_URL"].rstrip("/") + "/v1/messages"
+    base = os.environ["MOMOBENCH_JUDGE_BASE_URL"].rstrip("/")
+    url = base if base.endswith("/messages") else (base + "/messages" if base.endswith("/v1") else base + "/v1/messages")
     sk = os.environ["MOMOBENCH_JUDGE_API_KEY"]
     content = []
     for v, b64 in imgs:
@@ -268,7 +269,7 @@ def call_vlm(model, qid, imgs, user_text, runid, retries=4, system=None,
         try:
             # B3_JUDGE_TIMEOUT: per-request read timeout. Default 300 s (direct neo streams). The RLE verifier image
             # sets 14400: the 8220 gateway buffers the SSE stream, so the first byte only arrives when generation ends.
-            r = urllib.request.urlopen(req, timeout=int(os.environ.get("B3_JUDGE_TIMEOUT", "300")))
+            r = urllib.request.urlopen(req, timeout=int(os.environ.get("MOMOBENCH_JUDGE_TIMEOUT") or os.environ.get("B3_JUDGE_TIMEOUT", "300")))
             out, _u = [], {}
             for raw in r:
                 line = raw.decode("utf-8", "ignore").strip()
