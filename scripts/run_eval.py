@@ -19,6 +19,7 @@ def run_one(qid, dataset_dir, submissions_dir, output_dir, docker_image):
         "-e", "MOMOBENCH_JUDGE_API_KEY",
         "-e", "MOMOBENCH_JUDGE_MODEL",
         "-e", "MOMOBENCH_VOTES",
+        "-e", "MOMOBENCH_WORKERS",
         "-e", "MOMOBENCH_JUDGE_TIMEOUT",
         "-v", f"{ds_path}:/tests/dataset:ro",
         "-v", f"{sub_path}:/workspace/exports:ro",
@@ -38,7 +39,7 @@ def main():
     parser.add_argument("--dataset-dir", required=True, help="Directory containing qXXXXX task folders.")
     parser.add_argument("--submissions-dir", required=True, help="Directory containing qXXXXX/final.blend submissions.")
     parser.add_argument("--output-dir", required=True, help="Directory to write verification outputs.")
-    parser.add_argument("--docker-image", default="momobench-verifier:latest")
+    parser.add_argument("--docker-image", default="ghcr.io/ernie-research/momobench-verifier:latest")
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--tasks", nargs="*", help="Optional subset of task IDs to evaluate.")
     args = parser.parse_args()
