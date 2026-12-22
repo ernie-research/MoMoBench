@@ -10,7 +10,7 @@ const LNAME_EN = {
   L1: "Geometry",
   L2: "Visual",
   L3: "Compliance",
-  L4: "Production",
+  L4: "Structure",
   L6: "Space & Craft",
   L7: "Motion & Video",
 };
@@ -125,14 +125,14 @@ function renderHomeSection() {
     + "</div>"
     + '<div class="overview-band" id="overview">'
     + '<div class="hero-intro">'
-    + "<p>MoMoBench (Modeling &amp; Motion Benchmark) is an end-to-end 3D Agent benchmark evaluating whether AI systems can transform natural-language client briefs into editable native Blender projects and animated showcase videos—spanning geometry, materials, scene organization, rigging, and full-timeline motion.</p>"
+    + "<p>MoMoBench (Modeling &amp; Motion Benchmark) is a benchmark comprised of end-to-end tasks evaluating whether frontier LLMs with dedicated agent harnesses can transform natural-language production briefs into animated native Blender projects and showcase videos—spanning 3D modeling, diverse animation &amp; physical motion, and fine-grained geometric and kinematic verification.</p>"
     + '<div class="hero-actions">'
     + '<a class="pub-btn primary" href="#leaderboard">View Leaderboard ↓</a>'
     + '<a class="pub-btn" href="#showcase">Explore Showcase ↓</a>'
     + "</div></div>"
     + '<div class="stat-strip">'
-    + '<div class="stat-item"><div class="stat-num">' + st.tasks + '</div><div class="stat-label">Tasks</div><div class="stat-sub">Real-world client briefs covering end-to-end 3D modeling and animation</div></div>'
-    + '<div class="stat-item"><div class="stat-num">' + st.rubrics + '</div><div class="stat-label">Atomic Rubrics</div><div class="stat-sub">Hidden structural, visual, and temporal checkpoints averaging 46 per task</div></div>'
+    + '<div class="stat-item"><div class="stat-num">' + st.tasks + '</div><div class="stat-label">Tasks</div><div class="stat-sub">Real-world production briefs covering end-to-end 3D modeling and animation</div></div>'
+    + '<div class="stat-item"><div class="stat-num">' + st.rubrics + '</div><div class="stat-label">Atomic Rubrics</div><div class="stat-sub">Hidden structural, visual, and temporal rubrics averaging 46.4 per task</div></div>'
     + '<div class="stat-item"><div class="stat-num">' + st.subcategories + '</div><div class="stat-label">Subcategories</div><div class="stat-sub">Balanced across ' + st.categories_l1 + " domains and " + st.categories_l2 + " mid-level categories (3 tasks each)</div></div>"
     + '<div class="stat-item"><div class="stat-num">' + st.models + '</div><div class="stat-label">Evaluated Models</div><div class="stat-sub">' + st.deliverables + " native .blend and video deliveries verified in isolated containers</div></div>"
     + "</div></div></section>";
@@ -593,7 +593,7 @@ function renderShowcaseSection() {
   return '<section class="pub-sec" id="showcase">'
     + '<div class="sec-head"><div>'
     + '<div class="sec-eyebrow">Showcase</div>'
-    + '<h2 class="sec-title">Selected Deliveries: From Natural Language to Editable 3D &amp; Motion</h2>'
+    + '<h2 class="sec-title">Selected Deliveries: From Natural Language to Native 3D &amp; Motion</h2>'
     + "</div></div>"
     + '<div class="sc-grid" id="sc-grid">' + renderShowcaseCards() + "</div>"
     + "</section>";
@@ -855,7 +855,7 @@ function txRenderInspector(sel) {
 
   let bodyHtml = "";
   if (node.ring === 1) {
-    bodyHtml = '<p class="tx-detail-sub">' + node.l2_count + " mid-level categories · " + node.l3_count + " subcategories · " + node.count + " bilingual tasks.</p>"
+    bodyHtml = '<p class="tx-detail-sub">' + node.l2_count + " mid-level categories · " + node.l3_count + " subcategories · " + node.count + " tasks.</p>"
       + '<div class="tx-dir-list">'
       + node.children.map(c => '<button type="button" class="tx-dir-row" onclick="txSelectNode(\'' + c.id + '\')"><span class="tx-dir-name">' + esc(c.name) + '</span><span class="tx-dir-cnt">' + c.count + '</span></button>').join("")
       + "</div>";
@@ -1257,8 +1257,8 @@ const RADAR_FAMILIES = [
   { key: "claude",   match: /^Claude/i,      colors: ["#1e7898"] },
   { key: "deepseek", match: /^DeepSeek/i,    colors: ["#e6a019", "#d48814"] },
   { key: "minimax",  match: /^MiniMax/i,     colors: ["#2a9d8f"] },
-  { key: "hunyuan",  match: /^(Hunyuan|Hy4)/i, colors: ["#3b82b6"] },
-  { key: "ernie",    match: /^Ernie/i,       colors: ["#d9534f"] },
+  { key: "hunyuan",  match: /^(?:Hy4|Hunyuan)/i,     colors: ["#3b82b6"] },
+  { key: "ernie",    match: /^ERNIE/i,       colors: ["#d9534f"] },
   { key: "mimo",     match: /^MiMo/i,        colors: ["#e89c31"] },
   { key: "glm",      match: /^GLM/i,         colors: ["#6c8ead", "#8ca8c2"] },
   { key: "grok",     match: /^Grok/i,        colors: ["#b56576"] },
@@ -1292,7 +1292,7 @@ const RADAR_BASE_AXES = [
   { key: "L1", label: "L1 Geometry" },
   { key: "L2", label: "L2 Visual" },
   { key: "L3", label: "L3 Compliance" },
-  { key: "L4", label: "L4 Production" },
+  { key: "L4", label: "L4 Structure" },
   { key: "L6", label: "L5 Space & Craft" },
   { key: "L7", label: "L6 Motion & Video" },
 ];
@@ -1584,7 +1584,7 @@ function buildPipelineDiagramSvg() {
     + '<rect x="2" y="8" width="176" height="3" fill="#1a3342"/>'
     + '<text x="16" y="34" font-size="10.5" font-weight="700" fill="#546875" letter-spacing="1">01 · SUBMISSION</text>'
     + '<text x="16" y="64" font-size="13.5" font-weight="700" fill="#112532">Deliverable Only</text>'
-    + '<text x="16" y="90" font-size="11.5" fill="#546875">final.blend + textures</text>'
+    + '<text x="16" y="90" font-size="11.5" fill="#546875"><tspan font-style="italic">final.blend</tspan> + textures</text>'
     + '<text x="16" y="110" font-size="11.5" fill="#546875">+ showcase .mp4</text>'
     /* Arrow 1->2 */
     + '<line x1="178" y1="74" x2="212" y2="74" stroke="#546875" stroke-width="1.4" marker-end="url(#evArr)"/>'
@@ -1626,8 +1626,8 @@ function buildPipelineDiagramSvg() {
 
 function evalFlowOverview() {
   const S = [
-    ["Asset Gate", "Verifies final.blend opens cleanly with > 50 valid faces and no NaN vertices."],
-    ["End-Frame Structural Audit", "Inspects meshes, material slots, rigs, Geometry Nodes, and collections on a static end-frame copy."],
+    ["Asset Gate", "Verifies <em>final.blend</em> opens cleanly with &gt; 50 valid faces and no NaN vertices."],
+    ["End-Frame Structural Audit", "Inspects meshes, material slots, rigs, geometry nodes, and collections on a static end-frame copy."],
     ["Adaptive Multi-View Render", "Renders oblique views & closeups with EEVEE toon, interior, and occlusion adaptation plus SigLIP-2/DINOv2."],
     ["Usability & Coplanar Scan", "Screens global usability, confirms static clipping via closeups, and detects same-facing z-fighting."],
     ["Spatial Contact & Craft", "Computes BVH floating/sinking graphs and metric scale to ground 0–4 closeup craft ratings."],
@@ -1635,7 +1635,7 @@ function evalFlowOverview() {
     ["Deliverable Video Audit", "Cross-checks .mp4 frames against .blend motion, duration coverage, framing, and Immerkaer noise."],
     ["Hierarchical Aggregation", "Combines six quality layers into Base Score R and applies seven merged defect multipliers."],
   ];
-  const LSHORT = { L1: "L1 Geo", L2: "L2 Visual", L3: "L3 Comp", L4: "L4 Prod", L6: "L5 Space &amp; Craft", L7: "L6 Motion" };
+  const LSHORT = { L1: "L1 Geo", L2: "L2 Visual", L3: "L3 Comp", L4: "L4 Struct", L6: "L5 Space &amp; Craft", L7: "L6 Motion" };
   const lay = ids => ids.map(id => '<span class="fchip layer"><i style="background:' + (LCOLOR[id] || "#112532") + '"></i>' + (LSHORT[id] || LID(id)) + "</span>").join("");
   const OUT = {
     0: '<span class="fchip zero">Fail → Score 0</span>',
@@ -1665,9 +1665,9 @@ function evalThreeMethods() {
       [
         "Reads Blender depsgraph meshes, rigs, and keyframes directly",
         "Measures BVH contacts, wall thickness, 50× skin stretch, and wheel roll",
-        "5-level semantic name matching for scene editability",
+        "5-level semantic name matching for scene structure",
       ],
-      "L1 Geometry · L3 Facts · L4 Editability · L5 Spatial · Probes",
+      "L1 Geometry · L3 Facts · L4 Structure · L5 Spatial · Probes",
     ],
     [
       "embed", "Vision Encoders", "Open-Weight · Calibrated",
@@ -1689,7 +1689,7 @@ function evalThreeMethods() {
     ],
   ];
   const VLM_FORMS = [
-    ["Binary 0 / 1", "5-vote majority across weighted task criteria"],
+    ["Binary 0 / 1", "5-vote majority across weighted task rubrics"],
     ["Continuous [0, 1]", "5-vote median for aesthetics & integrity"],
     ["Ordinal 0–4 Craft", "5-vote mean normalized as level / 4"],
     ["Defect Severity", "5-vote ordinal median → multiplicative factor"],
@@ -1712,11 +1712,11 @@ function renderEvaluationSection() {
   return '<section class="pub-sec" id="evaluation">'
     + '<div class="sec-head"><div>'
     + '<div class="sec-eyebrow">Evaluation</div>'
-    + '<h2 class="sec-title">Code-Measured Verification &amp; Non-Compensatory Scoring</h2>'
+    + '<h2 class="sec-title">Multi-Layer Verifier &amp; Non-Compensatory Scoring</h2>'
     + "</div></div>"
     + '<div class="mpage">'
     + mod("score", "01", "Score Composition", "Quality (six-layer geometric mean R) separated from reliability (seven multiplicative defect factors).", evalScoreOverview())
-    + mod("flow", "02", "Evaluation Pipeline", "Isolated container runs four verification streams across eight stages on final.blend and .mp4.", evalFlowOverview())
+    + mod("flow", "02", "Multi-Layer Verifier", "Isolated container runs four verification streams across eight stages on <em>final.blend</em> and .mp4.", evalFlowOverview())
     + mod("methods", "03", "Three Judging Modalities", "Deterministic code checks physics, vision encoders score semantics, and 5-vote VLM reviews visuals.", evalThreeMethods())
     + "</div></section>";
 }
@@ -1752,7 +1752,7 @@ function buildScatterSvg(ranking, corr) {
     "glm-5.3": [10, 4, "start"],
   };
 
-  let svg = '<svg class="hp-svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Model-level human alignment scatter">';
+  let svg = '<svg class="hp-svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Model-level calibration scatter">';
   for (const yt of yTicks) {
     const y = sy(yt).toFixed(1);
     svg += '<line x1="' + pad.l + '" y1="' + y + '" x2="' + (W - pad.r) + '" y2="' + y + '" stroke="rgba(224,104,14,.11)" stroke-dasharray="3,4"/>';
@@ -1841,9 +1841,9 @@ function renderHumanSection() {
 
   return '<section class="pub-sec" id="human">'
     + '<div class="sec-head"><div>'
-    + '<div class="sec-eyebrow">Human Preferences</div>'
-    + '<h2 class="sec-title">Blender Arena Blind Alignment Study</h2>'
-    + '<p class="sec-lead">Human annotators evaluate anonymous side-by-side deliveries using both the rendered animation video and an interactive 360° 3D GLB preview—covering ' + hp.n_tasks + " calibration tasks, 9 models, " + hp.n_pairs + " pairwise matchups, and " + hp.n_votes + " human annotator votes.</p>"
+    + '<div class="sec-eyebrow">Calibration</div>'
+    + '<h2 class="sec-title">Human Calibration Study</h2>'
+    + '<p class="sec-lead">Human annotators evaluate anonymous side-by-side deliveries using both the rendered animation video and an interactive 360° 3D GLB preview—covering ' + hp.n_tasks + " calibration tasks, 9 models, " + hp.n_pairs + " pairwise matchups, and " + hp.n_votes + " annotator votes.</p>"
     + "</div></div>"
     + '<div class="stat-strip">'
     + '<div class="stat-item"><div class="stat-num">' + hp.model_corr.spearman.toFixed(3) + '</div><div class="stat-label">Spearman ρ &amp; Kendall τ</div><div class="stat-sub">Perfect 36 / 36 concordant ordering across all 9 evaluated models</div></div>'
@@ -1852,7 +1852,7 @@ function renderHumanSection() {
     + '<div class="stat-item"><div class="stat-num">' + (hiMargin.rate * 100).toFixed(1) + '%</div><div class="stat-label">High-Margin Agreement</div><div class="stat-sub">Matches human annotators on ' + hiMargin.n + " pairs with auto score gap ≥ 0.20</div></div>"
     + "</div>"
     + '<div class="hp-charts-row">'
-    + '<div class="hp-block"><h3>Model-Level Alignment: Auto Score vs. Human BT Elo</h3><p class="hp-sub">Automated scores reproduce the human Bradley-Terry ranking with zero inversions.</p>' + buildScatterSvg(hp.ranking, hp.model_corr) + "</div>"
+    + '<div class="hp-block"><h3>Model-Level Calibration: Auto Score vs. Annotator BT Elo</h3><p class="hp-sub">Automated scores reproduce the human Bradley-Terry ranking with zero inversions.</p>' + buildScatterSvg(hp.ranking, hp.model_corr) + "</div>"
     + '<div class="hp-block"><h3>Pairwise Agreement vs. Automated Score Margin</h3><p class="hp-sub">Direction agreement rises monotonically with margin, reaching 96.8% at Δ ≥ 0.20.</p>' + buildMarginSvg(hp.margin_bins, hp.iaa.human_ceiling) + "</div>"
     + "</div>"
     + '<div class="hp-table-block"><h3>9-Model Human Ranking vs. Automated Evaluation</h3><p class="hp-sub">Evaluated on the same 189 raw deliverables under blind human voting and automated scoring.</p>'
@@ -1906,7 +1906,7 @@ async function boot() {
     + renderHumanSection()
     + '<footer class="pub-footer">'
     + '<span class="ft-brand"><svg width="20" height="20" viewBox="0 0 100 100" fill="none" aria-hidden="true" style="vertical-align:-3px;margin-right:7px"><polygon points="14,82 14,22 32,22 32,82" fill="#112532"/><polygon points="14,22 32,22 58,64 42,64" fill="#E0680E"/><polygon points="32,22 32,48 42,64" fill="#112532" opacity="0.16"/><polygon points="42,64 58,64 86,22 68,22" fill="#F4B044"/><polygon points="68,22 86,22 86,82 68,82" fill="#112532"/><polygon points="68,22 86,22 68,49" fill="#E0680E"/></svg>MoMo<i>Bench</i></span>'
-    + '<span class="ft-mid">MoMoBench · Modeling &amp; Motion Benchmark — From language briefs to editable, animated 3D projects.</span>'
+    + '<span class="ft-mid">MoMoBench · Modeling &amp; Motion Benchmark — From language briefs to animated 3D projects.</span>'
     + '<a class="ft-top" href="#home" onclick="window.scrollTo({top:0,behavior:\'smooth\'});return false;">Back to top ↑</a>'
     + "</footer>";
 
