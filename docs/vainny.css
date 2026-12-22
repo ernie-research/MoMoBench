@@ -1,0 +1,92 @@
+/* ===== Vainny 色卡: 在 sage.css 之后加载, 只改颜色 =====
+   色卡 #479D97 深青 / #8CC79B 草绿 / #7CC5C1 水青 / #47C2CA 湖蓝 / #86D7C6 薄荷 / #D9E7F6 雾蓝 / #F1F4E0 米白。
+   浅薄荷做底色, 深青做结构强调(进度条、热力、顶条), 米白做近白面板, 湖蓝做第二强调(SOTA、第一名卡片)。
+   换回马卡龙: index.html 里把这一行换成 macaron.css(改前备份在 /tmp/site_bak_macaron/)。 */
+:root{
+  --bg:#d8f0e8; --panel:#e4f5ef; --panel2:#ddf1ea; --line:#a8d8cc;
+  --txt:#16332f; --muted:#4c6e68; --accent:#16332f; --ink:#16332f;
+  --deep:#479d97; --grass:#8cc79b; --aqua:#7cc5c1; --lake:#47c2ca; --mintc:#86d7c6; --fog:#d9e7f6; --rice:#f1f4e0;
+  --mint:#86d7c6; --mint2:#479d97; --naples:#479d97; --klein:#2f7f7a; --klein2:#479d97;
+  --yellow:#47c2ca; --lav:#eef7f4; --orange:#f1f4e0; --lime:#8cc79b; --sky:#d9e7f6;
+  --ok:#2f9a7f; --warn:#c98a3a; --bad:#d9646a;
+  --heat:71,157,151; --glow:rgba(71,157,151,.3);
+  /* 卡片/表格描边, 比 --line 淡; 卡片底色比页面底亮一档 */
+  --soft-line:rgba(22,51,47,.09);
+  /* 六层颜色全部取自色卡(雾蓝、米白各加深一档, 否则在浅底上看不出) */
+  --l1:#479d97; --l2:#47c2ca; --l3:#8cc79b; --l4:#a9c4e6; --l6:#86d7c6; --l7:#cfd99a;
+  --hm-grad:radial-gradient(ellipse 70% 62% at 50% 48%,#eaf8f3 0,#d8f0e8 55%,#c4e7dc 100%);
+  --hm-title:#fbfdf4;
+  /* 其它页和首页用同一张背景(同一渐变、同样固定在视口上), 顶栏一带的颜色和首页完全一样 */
+  --page-bg:var(--noise) fixed,var(--hm-grad) fixed,#d8f0e8;
+}
+body{background:var(--page-bg)}
+code{color:#2f7f7a;background:rgba(71,157,151,.14)}
+mark{background:var(--mintc);color:var(--ink)}
+
+/* 数字卡片: 薄荷 / 米白 / 湖蓝 / 雾蓝, 一律墨色字 */
+.card:nth-child(4n+1){background:var(--mintc);border-color:transparent}
+.card:nth-child(4n+2){background:var(--rice);border-color:#dfe4c4}
+.card:nth-child(4n+3){background:var(--lake);border-color:transparent}
+.card:nth-child(4n+4){background:var(--fog);border-color:#bfd2ea}
+.card:nth-child(4n+3) .v{color:var(--ink)}.card:nth-child(4n+3) .k,.card:nth-child(4n+3) .u{color:rgba(22,51,47,.66)}
+.hero .big{background:var(--mintc)}
+.hero .rk1{background:var(--lake);border-color:transparent}.hero .rk1 .v{color:var(--ink)}.hero .rk1 .k,.hero .rk1 .u{color:rgba(22,51,47,.66)}
+.callout{background:rgba(241,244,224,.7);border-left-color:var(--deep)}
+
+tr.top1 td:first-child{box-shadow:inset 5px 0 0 var(--deep)}
+tr.top2 td:first-child{box-shadow:inset 5px 0 0 var(--lake)}
+tr.top3 td:first-child{box-shadow:inset 5px 0 0 var(--grass)}
+
+.bar>i,.tfill{background:linear-gradient(90deg,var(--deep),var(--mintc))}
+.fchipf.seq{background:rgba(140,199,155,.4)}
+.sc-cell.sota{background:var(--lake);color:var(--ink);font-weight:700}
+.sc-cell.tied{box-shadow:0 0 0 1.5px var(--lake) inset}
+.msw.on b{color:var(--mintc)}
+
+.thumb,.vfig,.vseqmain,.grid img,.grid video,.vthumbs .vfig img,.vstrip img{background:#eef8f4}
+.glb .glbbox{background:radial-gradient(circle at 50% 38%,#fafbf1 0,#d8f0e8 75%)}
+#mask{background:rgba(22,51,47,.3)}
+.mico{background:var(--rice);border-color:#dfe4c4}
+
+/* 评估体系页 */
+.mpage{--cbd:rgba(22,51,47,.09);--cbd2:rgba(22,51,47,.07);--cbg:rgba(255,255,255,.3);--csh:none;
+  --warn:#c99a5b;--bad:#d9777a;--ok:#2f9a7f;--naples:var(--deep)}
+/* 乘数 / 归零标签: 去掉彩色描边, 改成淡色底 */
+.mpage .fchip,.mpage .fchip.mul,.mpage .fchip.zero{border-color:transparent}
+.mpage .fchip{background:rgba(22,51,47,.06)}
+.mpage .fchip.mul,.mpage .schip.fac{background:rgba(201,154,91,.15);color:#8e6430;box-shadow:none}
+.mpage .fchip.zero{background:rgba(217,119,122,.15);color:#a8474b}
+.mpage .scard .formula-box .term.mul{background:rgba(201,154,91,.15);color:#8e6430;box-shadow:none}
+.mpage .schip.fac i{background:#c99a5b;color:#fff}
+.mpage .fxv{background:rgba(22,51,47,.05)}
+.mpage .mk-rule{color:#3a6390;background:rgba(217,231,246,.85);border-color:rgba(90,130,180,.3)}
+.mpage .mk-embed{color:#3d7a4c;background:rgba(140,199,155,.25);border-color:rgba(90,160,110,.35)}
+.mpage .mk-vlm{color:#2f7f7a;background:rgba(71,194,202,.16);border-color:rgba(71,157,151,.35)}
+.mpage .scard .formula-box .term.main{background:rgba(134,215,198,.4);box-shadow:0 0 0 1px var(--deep) inset}
+/* 评估体系页卡片: 不垫底色, 只留一圈描边区分区域(嵌套的小卡描边再淡一档) */
+.mpage{--cbg:transparent;--cbd:rgba(22,51,47,.2);--cbd2:rgba(22,51,47,.13)}
+.mpage .fact,.mpage .scard,.mpage .srcc,.mpage .lyc,.mpage .fxc,.mpage .kcard,.mpage .frow,.mpage .fcard,.mpage .lcard,
+.mpage .mcard,.mpage .tcard,.mpage .lhead,.mpage .lnote,.mpage .tfm,.mpage table,.mpage .twrap,.mpage details.ev{background:transparent!important}
+.mpage .fcard,.mpage .kcard,.mpage .frow,.mpage .lcard{border-color:var(--cbd)!important}
+.mpage .tfm{box-shadow:0 0 0 1px var(--cbd2) inset}
+
+/* ===== 全站统一蓝绿色系 (11-13): 去掉土黄、红、紫、雾蓝紫、黄绿, 全部换成深浅不同的青/湖蓝/海绿; 背景变量不动 =====
+   改前备份 /tmp/vainny.css.bak-1113-teal。层颜色按色相从偏绿到偏蓝排开, 白字也看得清 */
+:root{
+  --grass:#6fbfa6; --rice:#e8f4f0; --orange:#e8f4f0; --lime:#6fbfa6;
+  --purple:#3f7fa0; --blue:#3f8fb0; --cyan:#3aa9b4;
+  --ok:#2f8f7a; --warn:#3a8199; --bad:#2f5d68;
+  --l1:#2f7f7a; --l2:#3aa9b4; --l3:#5fae94; --l4:#3f7fa0; --l6:#6bbcb6; --l7:#86b9b1;
+}
+.card:nth-child(4n+2){background:var(--rice);border-color:#cfe6df}
+.mico{background:var(--rice);border-color:#cfe6df}
+.callout{background:rgba(232,244,240,.75)}
+.callout.warn{background:rgba(58,129,153,.1);border-left-color:var(--warn)}
+.qbox .qt{background:rgba(71,157,151,.06)}
+.mpage{--warn:#3a8199;--bad:#2f5d68;--ok:#2f8f7a}
+.mpage .fchip.mul,.mpage .schip.fac,.mpage .scard .formula-box .term.mul{background:rgba(58,129,153,.14);color:#2c6a80;box-shadow:none}
+.mpage .schip.fac i{background:#3a8199;color:#fff}
+.mpage .fchip.zero{background:rgba(47,93,104,.14);color:#2f5d68}
+.mpage .mk-rule{color:#2c6a80;background:rgba(63,143,176,.14);border-color:rgba(63,143,176,.35)}
+.mpage .mk-embed{color:#2f7a66;background:rgba(95,174,148,.18);border-color:rgba(95,174,148,.4)}
+.fchipf.seq{background:rgba(111,191,166,.35)}

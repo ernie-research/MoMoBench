@@ -1,0 +1,185 @@
+/* ===== 鼠尾草绿浅色主题(参考 "Digital Objects" 版式): 在 theme.css 之后加载, 取代 dark.css + palette.css =====
+   底色 #c9dad1 + 细颗粒噪点; 面板略浅、细描边; 深墨绿 #17201b 做文字和选中; 薄荷绿 #9fe3cf 做唯一强调(SOTA、关键数字)。
+   换回深色: index.html 里把 sage.css 这行换成 dark.css + palette.css(旧文件都在, 改前全站备份在 /tmp/site_bak_dark/)。 */
+:root{
+  --bg:#c9dad1; --panel:#dde9e2; --panel2:#d1e1d8; --line:#a9bfb3;
+  --txt:#17201b; --muted:#55665c; --accent:#17201b;
+  --ink:#17201b; --naples:#9fe3cf; --mint:#9fe3cf; --mint2:#4f9c89; --klein:#2e5f53; --klein2:#4f9c89;
+  --yellow:#9fe3cf; --lav:#e6efea; --orange:#c3dbce; --lime:#6fcfae; --pink:#efd8d0; --sky:#b6d6e4;
+  --ok:#23875c; --warn:#b8761a; --bad:#c4473f; --purple:#6f5fb8; --blue:#3f74c9; --cyan:#2a91a3;
+  --heat:79,170,146; --glow:rgba(79,170,146,.3);
+  /* 六层颜色: 同一明度、低饱和, 与鼠尾草底同调; 上面可压墨绿字 */
+  --l1:#6f9f92; --l2:#9592b8; --l3:#86ad7f; --l4:#c2a66a; --l6:#c39079; --l7:#74a4b0;
+  --r:18px; --tb:64px; color-scheme:light;
+  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .09 0 0 0 0 .13 0 0 0 0 .11 .32 0 0 0 -.09'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+body{background:var(--noise),radial-gradient(ellipse 110% 70% at 50% 0,#d7e6de 0,#c9dad1 50%,#bfd2c7 100%) fixed,var(--bg);color:var(--txt)}
+h1,h2,h3,a{color:var(--txt)}
+h1{font-weight:800;letter-spacing:-.035em}
+h2{font-weight:800;letter-spacing:-.025em}
+::selection{background:var(--ink);color:#fff}
+code{color:#1f5a4c;background:rgba(79,156,137,.16)}
+mark{background:var(--mint);color:var(--ink)}
+
+/* ---- 顶栏: 左 站名, 中 一排大写字距 tab, 右 规模; 无底条, 只有细线 ---- */
+nav{display:grid!important;grid-template-columns:1fr auto 1fr;align-items:center;position:sticky;top:0;z-index:30;
+  height:var(--tb);margin:0;padding:0 38px;border-radius:0;gap:0;
+  background:rgba(201,218,209,.78)!important;border:0!important;border-bottom:1px solid rgba(23,32,27,.12)!important;box-shadow:none!important;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+nav a,nav a.brand,nav .nr{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+nav a.brand,nav a.brand:hover,nav a.brand.active{justify-self:start;display:flex;align-items:center;gap:10px;height:auto;padding:0;
+  background:none;color:var(--ink);font-size:12px;font-weight:700;letter-spacing:.16em;cursor:pointer}
+nav .bdot{width:7px;height:7px;border-radius:50%;background:var(--ink);display:inline-block}
+nav .ntabs{display:flex;gap:42px;justify-self:center;grid-column:2}
+nav .ntabs a{position:relative;height:auto;padding:6px 0;border:0;border-radius:0;background:none!important;color:var(--ink);cursor:pointer;transition:opacity .15s}
+nav .ntabs a:hover{opacity:.55;background:none;color:var(--ink)}
+nav .ntabs a.active{background:none;color:var(--ink);font-weight:700}
+nav .ntabs a.active:after{content:"";position:absolute;left:50%;bottom:-3px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--ink)}
+nav .nr{justify-self:end;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:900px){nav{padding:0 18px}nav .ntabs{gap:20px}nav .nr{display:none}nav{grid-template-columns:auto 1fr}nav .ntabs{justify-self:end}}
+
+/* ---- 卡片 / 表格 / 面板: 浅面板 + 真实细边框(子元素有底色时 inset 描边会被盖住) ---- */
+table,.card,.hero>div,.lcard,.pen,.qbox,.qmeta,.chip,.traj,.vseq,details.instr,details.ev,.twrap,
+.fact,.formula-box,.fcard,.mod .mb>table:first-child{background:var(--panel);border:1px solid var(--line);box-shadow:none}
+.twrap>table{border:0;box-shadow:none}
+th,.qfloat th,.qfloat table{background:var(--panel);color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-size:11px}
+td{border-bottom-color:rgba(23,32,27,.1)}
+#qmatrix td:first-child,#qmatrix th:first-child,#qmatrix-calib td:first-child,#qmatrix-calib th:first-child{background:var(--panel)}
+tbody tr:hover td{background:rgba(255,255,255,.35)}
+td.c1{background:var(--panel2)} td.c2{background:rgba(255,255,255,.22)}
+tr.tot td{background:var(--panel2)}
+.lhead{background:var(--panel2)}
+details.ev{background:var(--panel2)}
+details.instr>summary{color:var(--txt)}
+details.instr>summary:hover{background:rgba(255,255,255,.3)}
+.callout{background:rgba(255,255,255,.4);border-left:3px solid var(--mint2)}
+.callout.warn{background:rgba(184,118,26,.1);border-left-color:var(--warn)}
+/* 数字卡片: 薄荷 / 近白 / 墨绿 / 面板 轮换 */
+.card:nth-child(4n+1){background:var(--mint);border-color:transparent}
+.card:nth-child(4n+2){background:#f1f6f3}
+.card:nth-child(4n+3){background:var(--ink);border-color:var(--ink)}
+.card:nth-child(4n+4){background:var(--panel)}
+.card .v{color:var(--ink)}.card .k,.card .u{color:rgba(23,32,27,.6)}
+.card:nth-child(4n+3) .v{color:var(--mint)}.card:nth-child(4n+3) .k,.card:nth-child(4n+3) .u{color:rgba(255,255,255,.62)}
+.hero .big{background:var(--mint);border-color:transparent}.hero .big .v{color:var(--ink)}.hero .big .k,.hero .big .u{color:rgba(23,32,27,.62)}
+.hero .rk1{background:var(--ink);border-color:var(--ink)}.hero .rk1 .v{color:var(--mint)}.hero .rk1 .k,.hero .rk1 .u{color:rgba(255,255,255,.62)}
+.fcard.agg{background:var(--panel)}
+.fcard.gate{background:var(--panel);box-shadow:inset 0 3px 0 var(--ok)}
+
+/* 排行榜前三名左侧色条 */
+tr.top1 td:first-child{box-shadow:inset 5px 0 0 var(--ink)}
+tr.top2 td:first-child{box-shadow:inset 5px 0 0 var(--mint2)}
+tr.top3 td:first-child{box-shadow:inset 5px 0 0 var(--mint)}
+
+/* ---- 进度条 / 标签 / 胶囊 ---- */
+.bar,.tbg{background:rgba(23,32,27,.1)}
+.bar>i,.tfill{background:linear-gradient(90deg,var(--mint2),var(--mint))}
+.tag{background:rgba(255,255,255,.45);color:var(--txt)}
+.pill.ok{background:rgba(35,135,92,.14);color:#1b6e4a}.pill.warn{background:rgba(184,118,26,.14);color:#8a560f}
+.pill.bad{background:rgba(196,71,63,.14);color:#a3352e}.pill.na{background:var(--panel2);color:var(--muted)}
+.qfull{background:rgba(35,135,92,.14)!important;color:#1b6e4a!important}
+
+/* ---- 标签页 / 分段按钮: 透明胶囊 + 细线, 悬停变白, 选中墨绿底白字 ---- */
+.tabs{background:transparent;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.tab,.seg,.fchipf,.mnav a,.msw{background:rgba(255,255,255,.38);color:var(--txt);box-shadow:0 0 0 1px rgba(23,32,27,.12) inset}
+.tab:hover,.seg:hover,.msw:hover,.glbmode button:hover,.mnav a:hover{background:rgba(255,255,255,.75);color:var(--ink)}
+.tab.on,.seg.on,.msw.on,.glbmode button.on{background:var(--ink);color:#fff;box-shadow:none}
+.msw b{color:var(--txt)}.msw.on b{color:var(--mint)}
+.mn,.sn,.mnav a b,.vn{background:var(--ink);color:#fff}
+.glbmode{background:rgba(255,255,255,.4)}.glbmode button{color:var(--txt)}
+.fchipf.seq{background:rgba(159,227,207,.5)}
+.qflt{background:rgba(255,255,255,.38)!important;box-shadow:0 0 0 1px rgba(23,32,27,.12) inset!important}
+.qflt button:hover{color:var(--ink)!important}
+.qflt button.on{background:var(--ink)!important;color:#fff!important}
+.qflt i{background:rgba(23,32,27,.08)!important}.qflt button.on i{background:rgba(255,255,255,.18)!important}
+.qsort:hover{background:rgba(255,255,255,.4)!important}
+.qsort.desc .qarr,.qsort.asc .qarr{color:var(--ink)!important}
+
+/* ---- 逐题矩阵 / 分数 ---- */
+.sc-cell.sota{background:var(--ink);color:var(--mint)}
+.sc-cell.tied{box-shadow:0 0 0 1.5px var(--mint2) inset}
+a.scorelink:hover{outline:2px solid var(--ink)}
+.qfloat{background:var(--panel);box-shadow:0 1px 0 var(--line),0 10px 24px rgba(23,32,27,.14)}
+.qfloat th:first-child{box-shadow:6px 0 10px rgba(23,32,27,.08)}
+
+/* ---- 图片 / 视频 / 3D / 抽屉 / 弹窗 ---- */
+.thumb,.vfig,.vseqmain,.grid img,.grid video,.vthumbs .vfig img,.vstrip img{background:#e3ece7}
+.vfig,.vfig figcaption{background:var(--panel)}.vfig figcaption{color:var(--muted)}
+.vvid video{background:var(--ink)}
+.glb .glbbox{background:radial-gradient(circle at 50% 38%,#eef5f1 0,#cfdfd6 75%)}
+.glb .glbbtn,#df button{background:var(--ink);color:#fff}
+.glb .u a,.qi .qgo{color:var(--ink)}
+#mask{background:rgba(23,32,27,.3)}
+#drawer{background:var(--bg)}
+#dh,#df{background:var(--panel)}
+#dh input{background:rgba(255,255,255,.55);color:var(--txt)}
+.qi:hover{background:rgba(255,255,255,.35)}
+.step.assistant{border-left-color:var(--mint2)}.step.tool{border-left-color:var(--sky)}.step.user{border-left-color:var(--warn)}
+.mico{background:#f1f6f3;border-color:var(--line)}
+
+/* ---- 评估体系页(method.css 里那套深色卡片变量换成浅色) ---- */
+.mpage{--cbd:#a3bbae;--cbd2:#b6cabf;--cbg:linear-gradient(180deg,#e4eee8 0,#d8e6de 100%);--csh:0 6px 18px rgba(23,32,27,.08)}
+/* 本页警示色降饱和, 卡片顶条统一用中绿, 免得黄橙红蓝紫同屏撞色 */
+.mpage{--warn:#a6824c;--bad:#b0605a;--ok:#4f8a6a;--naples:var(--mint2)}
+.mpage .mk-rule{color:#3d5f6b;background:rgba(61,95,107,.1);border-color:rgba(61,95,107,.26)}
+.mpage .mk-embed{color:#5c5884;background:rgba(92,88,132,.1);border-color:rgba(92,88,132,.26)}
+.mpage .mk-vlm{color:#2e5f53;background:rgba(79,156,137,.14);border-color:rgba(79,156,137,.32)}
+.mpage .lyid,.mpage .schip i{color:var(--ink)}
+.mpage .mcbar{background:rgba(23,32,27,.1)}
+/* 卡片去掉彩色顶条/左条和投影, 只留浅底 + 一圈很淡的描边; 层颜色只体现在层号小方块上 */
+.mpage .facts .fact,.mpage .scard,.mpage .srcc,.mpage .lyc,.mpage .fxc,.mpage .fxc.gate{background:var(--cbg);box-shadow:0 0 0 1px var(--cbd) inset}
+.mpage .lyc::before{display:none}
+.mpage .mlay .lhead{box-shadow:none}
+.mpage .kcard,.mpage .frow,.mpage .frow.fac,.mpage .fcard.gate,.mpage .fcard.agg{background:var(--cbg);border:1px solid var(--cbd);box-shadow:none}
+.mpage .lcard.mlay{border-color:var(--cbd);box-shadow:none}
+.mpage .mcard,.mpage .tcard{box-shadow:0 0 0 1px var(--cbd2) inset}
+/* 流程图左右两张卡按内容高度, 不再被中间一列撑成长条 */
+.mpage .fcol>.fcard{flex:none}
+/* 顶部小导航的序号: 固定宽高的正圆(原来这条在 dark.css 里, 换浅色后丢了) */
+.mnav a b{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;padding:0;flex:none;
+  border-radius:50%;font-family:var(--ff);font-size:11.5px;line-height:1}
+.mpage .scard .formula-box .term.main{color:var(--ink);background:rgba(159,227,207,.5);box-shadow:0 0 0 1px var(--mint2) inset}
+.mpage .mnav{background:rgba(201,218,209,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.wstack div{color:var(--ink)}
+
+/* ---- 全站卡片 / 表格: 和评估体系页一致, 无投影无彩条, 一圈很淡的描边 ---- */
+table,.card,.hero>div,.lcard,.pen,.qbox,.qmeta,.chip,.traj,.vseq,details.instr,details.ev,.twrap,.fact,.formula-box,.fcard{
+  border-color:var(--soft-line,var(--line))!important;box-shadow:none}
+details.instr{border-left-width:1px}
+.card .v{font-weight:800;letter-spacing:-.03em}
+
+/* ---- 和首页一样: 一张背景从上铺到底, 顶栏和吸顶小导航不再自成色带 ---- */
+/* 顶栏和吸顶小导航直接用和 body 一样的 fixed 背景, 与页面底色严丝合缝; 不用毛玻璃(滚动时会糊成两条色带),
+   下沿接一段同背景的渐隐, 内容滚上去是慢慢淡出, 没有硬边 */
+nav{background:var(--page-bg,var(--bg))!important;border-bottom-color:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.mnav,.mpage .mnav{background:var(--page-bg,var(--bg));border-bottom:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+nav::after,.mpage .mnav::after{content:"";position:absolute;left:0;right:0;top:100%;height:26px;pointer-events:none;background:inherit;
+  -webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent)}
+.mpage .mh{border-bottom:0}
+/* 卡片、表格半透明, 透出底色; 吸顶的表头/首列仍用不透明 --panel */
+table,.card:nth-child(4n+4),.lcard,.twrap,details.instr,.fact,.formula-box,.fcard,.qbox,.qmeta,.traj,.vseq{background:rgba(255,255,255,.3)}
+.twrap>table{background:transparent}
+
+/* 11-14: 单题页的 评估报告/题面/视觉证据/运行轨迹 切换, 和顶栏 tab 同一格式:
+   纯文字 12px 600 字距 .16em 墨色, 无底无框; 选中 = 700 + 下方小圆点, 悬停变淡 */
+.tabs{gap:36px;padding:10px 0 12px}
+.tabs .tab,.tabs .tab:hover,.tabs .tab.on{position:relative;margin:0;padding:6px 0;border:0;border-radius:0;background:none!important;box-shadow:none!important;
+  font-size:12px;font-weight:600;letter-spacing:.16em;color:var(--ink);transition:opacity .15s}
+.tabs .tab:hover{opacity:.55}
+.tabs .tab.on{font-weight:700}
+.tabs .tab.on:after{content:"";position:absolute;left:50%;bottom:-3px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--ink)}
+/* 11-14: 这排标签吸顶时和顶栏共用同一条底: 紧贴顶栏下沿, 用和顶栏一样的 fixed 页面背景(不用毛玻璃), 左右铺满整屏;
+   顶栏自己的渐隐收起, 改由这排标签的下沿渐隐, 两者看起来是同一条带子 */
+body:has(.tabs){overflow-x:clip}
+body:has(.tabs) nav::after{display:none}
+.tabs{position:sticky;top:var(--tb);z-index:25;margin-top:0;background:var(--page-bg,var(--bg))!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.tabs:before{content:"";position:absolute;top:0;bottom:0;left:-100vw;right:-100vw;z-index:-1;background:inherit}
+.tabs:after{content:"";position:absolute;left:-100vw;right:-100vw;top:100%;height:26px;pointer-events:none;background:inherit;
+  -webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent)}
+/* 11-14: 标签居中, 和顶栏 tab 对齐到同一条中线。有左侧模型栏时 main 左边多留了空位(见 app_lb.js .rail),
+   内容区中心偏右, 这里在右侧补同样的量, 让标签的中心回到屏幕中线 */
+.tabs{justify-content:center}
+@media(min-width:761px){body:has(.rail) .tabs{padding-right:calc(max(28px,calc(124px - max(0px,50vw - 720px))) - 28px)}}
+/* 11-14: 吸顶标签那条底铺满整屏(z-index 25), 会盖住左侧模型图标栏(.rail, z-index 20)。
+   图标栏本身没有底色, 把它抬到标签条之上、顶栏(30)之下, 图标浮在那条底上 */
+body:has(.tabs) .rail{z-index:27}

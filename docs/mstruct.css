@@ -1,0 +1,187 @@
+/* 评估体系页 层次与结构 (11-13): 只动字号、间距、线条, 不加底色、不加彩色描边; 背景不动。
+   去掉: index.html 里删掉 mstruct.css 这一行即可回到改前 */
+.mpage{--ink2:#16332f;--rule:rgba(22,51,47,.16);--spine:rgba(47,127,122,.28)}
+
+/* 一级: 章节。章与章之间留大空白 + 一条通栏细线, 编号放大成实心圆, 标题加大 */
+.mpage .mod{margin-top:84px}
+.mpage .mod:first-of-type{margin-top:28px}
+.mpage .mod+.mod{padding-top:44px;border-top:1px solid var(--rule)}
+.mpage .mh{align-items:center;gap:18px;margin-bottom:26px;padding-bottom:0}
+.mpage .mn{width:44px;height:44px;border-radius:50%;font-size:18px;font-weight:800;background:var(--ink2);color:#fff}
+.mpage .mt{font-size:26px;font-weight:800;letter-spacing:-.4px;color:var(--ink2)}
+.mpage .ml{font-size:15px;margin-top:6px}
+
+/* 章节正文挂在一条竖向脊线上(对齐编号圆心), 让一章的内容在视觉上归成一组 */
+.mpage .mb{position:relative;padding-left:62px}
+.mpage .mb::before{content:"";position:absolute;left:21px;top:-14px;bottom:0;width:2px;border-radius:1px;background:var(--spine)}
+
+/* 二级: 小节 (3.1 / 3.2 …)。脊线上打一个节点, 标题右侧拉一条细线到底 */
+.mpage .msub{position:relative;align-items:center;gap:12px;margin:56px 0 18px;font-size:19px;font-weight:800;color:var(--ink2)}
+.mpage .mb>.msub:first-child{margin-top:6px}
+.mpage .msub::before{content:"";position:absolute;left:-47px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;
+  background:var(--deep,#479d97);box-shadow:0 0 0 4px rgba(71,157,151,.18)}
+.mpage .msub::after{content:"";flex:1;height:1px;background:var(--rule);margin-left:6px}
+.mpage .msub span{font:800 13px/1 ui-monospace,monospace;color:#fff;background:var(--deep,#479d97);padding:5px 8px;border-radius:6px}
+.mpage .msub+.mnote{margin-top:-6px}
+.mpage .mnote{font-size:13.5px}
+
+/* 三级: 主卡片。描边略加深, 卡片标题统一用深色粗体, 和灰色正文拉开 */
+.mpage{--cbd:rgba(22,51,47,.24)}
+.mpage .fact b,.mpage .lyh b,.mpage .fxh b,.mpage .srch b,.mpage .kcard dt,.mpage .mch b,.mpage .tch b,
+.mpage .fbody b,.mpage .fcard b,.mpage .mlay .lhead .nm{color:var(--ink2)}
+.mpage .lyh b,.mpage .fxh b,.mpage .srch b{font-size:16.5px}
+.mpage .mlay{margin:22px 0}
+.mpage .mlay .lhead{padding:18px 20px;border-bottom:1px solid var(--rule)}
+.mpage .mlay .lhead .nm{font-size:18px;font-weight:800}
+.mpage .mlay .lhead .sc{font-size:24px}
+.mpage .mlay .lyid{min-width:36px;height:28px;font-size:13px}
+.mpage .lyw{font-size:28px}
+
+/* 四级: 卡片里的小卡。去掉整圈框, 只留左侧一条细竖线, 读起来是"条目"而不是又一层盒子 */
+.mpage .mcard,.mpage .tcard{box-shadow:none!important;border-radius:0;border-left:2px solid var(--rule);padding:4px 4px 4px 16px}
+.mpage .mgrid{gap:22px 26px;padding:20px 20px 22px}
+.mpage .tgrid{gap:20px 26px}
+.mpage .mcw{font-size:20px}
+
+/* 第 1 章: 六条原则改成一条横排要点(竖线分隔, 无框), 总分公式卡作为本章主角 */
+.mpage .facts{gap:0;margin-bottom:26px}
+.mpage .facts .fact{box-shadow:none!important;border:0;border-radius:0;border-left:1px solid var(--rule);padding:2px 18px 4px}
+.mpage .facts .fact:first-child{border-left:0;padding-left:0}
+@media (max-width:1400px){.mpage .facts{row-gap:22px}.mpage .facts .fact:nth-child(3n+1){border-left:0;padding-left:0}}
+.mpage .scard{padding:24px 24px 20px;gap:12px;box-shadow:0 0 0 1.5px rgba(22,51,47,.3) inset!important}
+.mpage .scard .formula-box{font-size:17px}
+.mpage .scard .formula-box .term.total{font-size:19px;font-weight:800;color:var(--ink2)}
+.mpage .sch{font-size:12px;letter-spacing:1.2px;text-transform:uppercase}
+
+/* 窄屏收起脊线 */
+@media (max-width:900px){.mpage .mb{padding-left:0}.mpage .mb::before,.mpage .msub::before{display:none}}
+
+/* v2 去框: 只有“装着一组内容的容器”留框(总分公式卡、六层明细卡、流程的入口/汇总卡、卡里的小公式);
+   并排的同级条目(判定方式、各层简介、门禁与因子、数据来源、流程中间步骤)去掉整圈框, 改成顶部一条细线 + 更宽的列距 */
+.mpage .kcard,.mpage .lyc,.mpage .fxc,.mpage .fxc.gate,.mpage .srcc,.mpage .frow,.mpage .frow.fac{
+  border:0!important;border-radius:0;box-shadow:none!important;border-top:1px solid var(--rule)!important;padding:16px 0 4px}
+.mpage .kgrid,.mpage .lgrid,.mpage .fxgrid,.mpage .srcgrid{column-gap:36px;row-gap:30px}
+.mpage .flow>.fcol:nth-child(3){gap:0}
+.mpage .flow>.fcol:nth-child(3)>.fh{margin-bottom:8px}
+.mpage .frow{padding:14px 0}
+
+/* v3 (11-13): 每行最多 3 个, 多的换行; 剩下的框也去掉(公式卡、流程入口/汇总、六层明细卡、小公式框), 只靠细线、字号和留白分层 */
+.mpage .facts,.mpage .kgrid,.mpage .lgrid,.mpage .fxgrid,.mpage .srcgrid,.mpage .mgrid,.mpage .tgrid.small{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mpage .w2{grid-column:auto}
+.mpage .facts{row-gap:26px}
+.mpage .facts .fact{border-left:1px solid var(--rule);padding-left:18px}
+.mpage .facts .fact:nth-child(3n+1){border-left:0;padding-left:0}
+@media (max-width:1100px){.mpage .facts,.mpage .kgrid,.mpage .lgrid,.mpage .fxgrid,.mpage .srcgrid,.mpage .mgrid,.mpage .tgrid.small{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mpage .facts .fact:nth-child(3n+1){border-left:1px solid var(--rule);padding-left:18px}.mpage .facts .fact:nth-child(2n+1){border-left:0;padding-left:0}}
+@media (max-width:640px){.mpage .facts,.mpage .kgrid,.mpage .lgrid,.mpage .fxgrid,.mpage .srcgrid,.mpage .mgrid,.mpage .tgrid.small{grid-template-columns:1fr}
+  .mpage .facts .fact{border-left:0!important;padding-left:0!important}}
+
+/* 总分公式: 去框, 上方一条细线和六条原则隔开 */
+.mpage .scard{box-shadow:none!important;border:0!important;border-radius:0;border-top:1px solid var(--rule)!important;padding:22px 0 0}
+/* 流程入口 / 汇总: 去框, 和中间步骤一样顶部细线; 箭头位置不变 */
+.mpage .fcard,.mpage .fcard.gate,.mpage .fcard.agg{border:0!important;border-radius:0;box-shadow:none!important;border-top:1px solid var(--rule)!important;padding:14px 0}
+/* 六层明细: 去整圈框, 每层开头一条较深的通栏线作为层的起点 */
+.mpage .lcard.mlay{border:0!important;border-radius:0;box-shadow:none!important;overflow:visible;border-top:2px solid rgba(22,51,47,.42)!important;margin:34px 0 0}
+.mpage .mlay .lhead{padding:16px 0;border-radius:0}
+.mpage .mlay .lnote{padding:12px 0}
+.mpage .mlay .mtags,.mpage .mlay .kintro,.mpage .mlay .ksub{padding-left:0;padding-right:0}
+.mpage .mgrid{padding:18px 0 4px}
+/* 卡片里的小公式: 去框, 等宽字体 + 深色即可 */
+.mpage .tfm{box-shadow:none!important;padding:0;border-radius:0;color:var(--ink2)}
+
+/* v4 (11-13): L4 各标签打分细则。原来 2 列 + 3 列混排、定义一处横排一处竖排, 显得乱。
+   改成每个标签一行: 左栏 标签名 / 公式 / 记 0 条件, 右栏 指标定义(术语与解释左右对齐), 行间一条细线 */
+.mpage .mtags .tgrid,.mpage .mtags .tgrid.big,.mpage .mtags .tgrid.small{display:block;margin:0}
+.mpage .mtags .tcard{display:grid;grid-template-columns:340px minmax(0,1fr);grid-template-rows:auto auto 1fr;
+  grid-template-areas:"h d" "f d" "z d";column-gap:48px;row-gap:10px;align-items:start;
+  border-left:0;border-top:1px solid var(--rule);padding:22px 0}
+.mpage .mtags .tcard:last-child{border-bottom:1px solid var(--rule)}
+.mpage .mtags .tch{grid-area:h}
+.mpage .mtags .tfm{grid-area:f;font-size:14px;line-height:1.6}
+.mpage .mtags .tdl,.mpage .mtags .small .tdl{grid-area:d;grid-template-columns:7.5em minmax(0,1fr);gap:8px 16px}
+.mpage .mtags .small .tdl dd{margin-bottom:0}
+.mpage .mtags .tz{grid-area:z;border-top:0;padding-top:2px}
+.mpage .mtags .tdl code{background:none;padding:0;color:var(--ink2);font-weight:600}
+.mpage .mtags .tch code{font-size:13px}
+.mpage .mtags .tch b{font-size:16px;color:var(--ink2)}
+@media (max-width:900px){.mpage .mtags .tcard{grid-template-columns:1fr;grid-template-areas:"h" "f" "d" "z";grid-template-rows:auto}}
+
+/* v5 (11-13): 去掉多余横线。只留: 章与章之间的分隔线、L4 标签细则的行线; 其余靠留白和标题分组 */
+.mpage .msub::after{display:none}
+.mpage .lcard.mlay{border-top:0!important;margin-top:52px}
+.mpage .mlay .lhead{border-bottom:0;padding:0 0 4px}
+.mpage .kcard,.mpage .lyc,.mpage .fxc,.mpage .fxc.gate,.mpage .srcc,.mpage .frow,.mpage .frow.fac,
+.mpage .scard,.mpage .fcard,.mpage .fcard.gate,.mpage .fcard.agg{border-top:0!important;padding-top:4px}
+.mpage .kcard .kuse,.mpage .lyk,.mpage .srcl,.mpage .fxc p.fxn,.mpage .tz,.mpage .scard p.snote,.mpage .kintro,.mpage .ksub{border-top:0;border-bottom:0}
+.mpage .kcard .kuse,.mpage .lyk,.mpage .srcl,.mpage .fxc p.fxn,.mpage .scard p.snote{padding-top:4px}
+.mpage .scard{margin-top:8px}
+.mpage .mtags .tcard:last-child{border-bottom:0}
+.mpage .flow>.fcol:nth-child(3){gap:18px}
+
+/* v6 (11-13): 统一字号。原来 11–28px 之间有 17 种字号, 收成 6 档:
+   26 章标题 / 22 层权重大数字 / 18 小节与层名 / 15 条目标题、公式、指标权重 / 14 正文(含说明、代码) / 12 标签、注脚、小字
+   字重也收成 3 档: 800 章标题与大数字, 700 各级标题, 600 标签 */
+.mpage{--t1:26px;--t2:22px;--t3:18px;--t4:15px;--t5:14px;--t6:12px}
+.mpage .mt{font-size:var(--t1);font-weight:800}
+.mpage .lyw,.mpage .mlay .lhead .sc{font-size:var(--t2);font-weight:800;letter-spacing:-.3px}
+.mpage .msub,.mpage .mlay .lhead .nm{font-size:var(--t3);font-weight:700}
+.mpage .mn{font-size:var(--t3)}
+.mpage .fact b,.mpage .lyh b,.mpage .srch b,.mpage .fxh b,.mpage .tch b,.mpage .mtags .tch b,.mpage .fbody b,.mpage .fcard b,
+.mpage .mtt,.mpage .mch b,.mpage .mcw,.mpage .kcard .kh .mk{font-size:var(--t4);font-weight:700}
+.mpage .scard .formula-box,.mpage .scard .formula-box .term,.mpage .scard .formula-box .term.total,.mpage .formula-box .op{font-size:var(--t4)}
+.mpage .scard .formula-box .term.total{font-weight:700}
+.mpage .ml,.mpage .mnote,.mpage p,.mpage dd,.mpage dt,.mpage .fbody span.d,.mpage .fcard .d,.mpage .fact span,
+.mpage .mtags .tfm,.mpage .tfm,.mpage code,.mpage .mtags .tdl code,.mpage .fxv b{font-size:var(--t5)}
+.mpage .fxv b{font-weight:700}
+.mpage .sch,.mpage .fh,.mpage .wstack div,.mpage .lw,.mpage .mcw small,.mpage .mk,.mpage .fchip,.mpage .schip,.mpage .schip i,
+.mpage .fxv,.mpage .fxv em,.mpage .tz,.mpage .kuse,.mpage .kfoot,.mpage .fxc p.fxn,.mpage .scard p.snote,
+.mpage .lyid,.mpage .mlay .lyid,.mpage .sn,.mpage .msub span,.mpage .tch code,.mpage .mtags .tch code{font-size:var(--t6)}
+.mpage .sch,.mpage .fh,.mpage .wstack div,.mpage .mk,.mpage .lyid,.mpage .sn,.mpage .msub span,.mpage .tch code{font-weight:600}
+.mpage .sch{letter-spacing:.8px}
+.mpage .kcard .kuse,.mpage .kcard .kfoot,.mpage .kcard p.kfoot,.mpage .lyw.t,.mpage .lyk .muted,.mpage .srck .muted{font-size:var(--t6)}
+
+/* v9 (11-13): "总分公式""六层权重"两个小标题和上方"无参考答案"等原则标题同一格式(15px 700 深色); 公式回到 15px */
+.mpage .scard .sch{font-size:var(--t4);font-weight:700;color:var(--ink2);letter-spacing:0;text-transform:none;margin-bottom:2px}
+.mpage .scard .sch:not(:first-child){margin-top:8px}
+
+/* v10 (11-13): 并排卡片统一用竖线分隔。所有 3 列网格(六条原则、判定方式、各层简介、指标卡、门禁与因子、数据来源)
+   同一规则: 卡片之间 1px 竖线, 每行第一张不画; 列距统一由卡片左右内边距 18px 给出 */
+.mpage .facts,.mpage .kgrid,.mpage .lgrid,.mpage .fxgrid,.mpage .srcgrid,.mpage .mgrid{column-gap:0}
+.mpage .facts>*,.mpage .kgrid>*,.mpage .lgrid>*,.mpage .fxgrid>*,.mpage .srcgrid>*,.mpage .mgrid>*{
+  border-left:1px solid var(--rule)!important;padding-left:18px!important;padding-right:18px!important}
+.mpage .facts>:nth-child(3n+1),.mpage .kgrid>:nth-child(3n+1),.mpage .lgrid>:nth-child(3n+1),
+.mpage .fxgrid>:nth-child(3n+1),.mpage .srcgrid>:nth-child(3n+1),.mpage .mgrid>:nth-child(3n+1){border-left:0!important;padding-left:0!important}
+@media (max-width:1100px){
+  .mpage .facts>:nth-child(3n+1),.mpage .kgrid>:nth-child(3n+1),.mpage .lgrid>:nth-child(3n+1),
+  .mpage .fxgrid>:nth-child(3n+1),.mpage .srcgrid>:nth-child(3n+1),.mpage .mgrid>:nth-child(3n+1){border-left:1px solid var(--rule)!important;padding-left:18px!important}
+  .mpage .facts>:nth-child(2n+1),.mpage .kgrid>:nth-child(2n+1),.mpage .lgrid>:nth-child(2n+1),
+  .mpage .fxgrid>:nth-child(2n+1),.mpage .srcgrid>:nth-child(2n+1),.mpage .mgrid>:nth-child(2n+1){border-left:0!important;padding-left:0!important}}
+@media (max-width:640px){
+  .mpage .facts>*,.mpage .kgrid>*,.mpage .lgrid>*,.mpage .fxgrid>*,.mpage .srcgrid>*,.mpage .mgrid>*{border-left:0!important;padding-left:0!important;padding-right:0!important}}
+
+/* v11 (11-14): 门禁与乘法因子 同一行的卡片, 档位块顶部对齐、底部注脚也对齐。
+   用 subgrid: 每张卡占 4 行(标题 / 说明 / 档位 / 注脚), 行高按同一行里最高的那张算 */
+.mpage .fxgrid{row-gap:0}
+.mpage .fxgrid>.fxc{display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:0;align-content:start;margin-bottom:30px}
+.mpage .fxc>.fxh{margin-bottom:10px}
+.mpage .fxc>p:not(.fxn){margin-bottom:14px}
+.mpage .fxc p.fxn{margin-top:12px;align-self:start}
+
+/* v12 (11-14): 第 4 章 数据来源。原来 3 列卡片 + 一堆散落的指标胶囊, 显得乱。
+   改成一张三栏表: 来源与判定方式 | 内容说明 | 用到它的指标(按层归组, 层号色块 + 指标名); 每行顶部对齐, 行间一条细线 */
+.mpage .srcrows{margin-top:6px}
+.mpage .srcr{display:grid;grid-template-columns:300px minmax(0,1fr) minmax(0,1.15fr);column-gap:40px;align-items:start;
+  padding:18px 0;border-top:1px solid var(--rule)}
+.mpage .srcr.srcth{padding:0 0 10px;border-top:0;font-size:var(--t6);font-weight:600;letter-spacing:.8px;color:var(--muted)}
+.mpage .srcr .srch{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.mpage .srcr .srch b{font-size:var(--t4);font-weight:700;color:var(--ink2);line-height:1.45}
+.mpage .srcr .srck{justify-content:flex-start;gap:6px}
+.mpage .srcr .mk-log{color:var(--muted);background:rgba(22,51,47,.06)}
+.mpage .srcr>p{margin:0;font-size:var(--t5);line-height:1.7;color:var(--muted)}
+.mpage .srcr .srcl{display:flex;flex-direction:column;gap:8px;padding:0;border:0}
+.mpage .srcg{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:10px;align-items:baseline;font-size:var(--t5);line-height:1.6;color:var(--txt)}
+.mpage .srcb{justify-self:start;font:600 var(--t6)/1 ui-monospace,monospace;font-style:normal;color:#fff;background:var(--c,#8b949e);padding:4px 7px;border-radius:6px}
+.mpage .srcb.fac{font-family:inherit;background:rgba(124,205,187,.4);color:var(--ink2)}
+@media (max-width:1100px){.mpage .srcr{grid-template-columns:220px minmax(0,1fr);row-gap:12px}.mpage .srcr .srcl{grid-column:2}
+  .mpage .srcr.srcth span:last-child{display:none}}
+@media (max-width:640px){.mpage .srcr{grid-template-columns:1fr}.mpage .srcr .srcl{grid-column:auto}.mpage .srcr.srcth{display:none}}

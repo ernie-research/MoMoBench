@@ -1,0 +1,49 @@
+/* 11-14 试用色卡(用户挑选): #E0F2ED 极浅 / #B8E4D6 浅 / #7CCDBB 中 / #4EA69A 深 / #2D6F66 最深
+   只换强调色, 背景(--bg / --hm-grad / --page-bg)和正文墨色不动。去掉 index.html 里 pal5.css 这一行即回到上一版 */
+:root{
+  --c1:#e0f2ed; --c2:#b8e4d6; --c3:#7ccdbb; --c4:#4ea69a; --c5:#2d6f66;
+  --panel:#e0f2ed; --panel2:#e0f2ed; --line:#b8e4d6;
+  --deep:#4ea69a; --mint2:#4ea69a; --naples:#4ea69a; --klein:#2d6f66; --klein2:#4ea69a;
+  --mintc:#b8e4d6; --mint:#b8e4d6; --aqua:#7ccdbb; --lake:#7ccdbb; --grass:#7ccdbb; --lime:#7ccdbb;
+  --rice:#e0f2ed; --orange:#e0f2ed; --fog:#e0f2ed; --sky:#e0f2ed; --lav:#e0f2ed;
+  --yellow:#7ccdbb; --purple:#2d6f66; --blue:#4ea69a; --cyan:#7ccdbb;
+  --ok:#4ea69a; --warn:#4ea69a; --bad:#2d6f66;
+  --heat:78,166,154; --glow:rgba(78,166,154,.3);
+  /* 六层: 从最深到中间一档, 白字都看得清 */
+  --l1:#2d6f66; --l2:#3b8a80; --l3:#4ea69a; --l4:#5aaf9f; --l6:#67bba9; --l7:#7ccdbb;
+}
+code{color:#2d6f66;background:rgba(78,166,154,.14)}
+mark{background:#b8e4d6;color:var(--ink)}
+
+.card:nth-child(4n+1){background:#b8e4d6;border-color:transparent}
+.card:nth-child(4n+2),.card:nth-child(4n+4){background:#e0f2ed;border-color:#b8e4d6}
+.card:nth-child(4n+3){background:#7ccdbb;border-color:transparent}
+.hero .big{background:#b8e4d6}
+.hero .rk1{background:#7ccdbb}
+.callout{background:rgba(224,242,237,.75);border-left-color:#4ea69a}
+.mico{background:#e0f2ed;border-color:#b8e4d6}
+
+tr.top1 td:first-child{box-shadow:inset 5px 0 0 #2d6f66}
+tr.top2 td:first-child{box-shadow:inset 5px 0 0 #4ea69a}
+tr.top3 td:first-child{box-shadow:inset 5px 0 0 #7ccdbb}
+.bar>i,.tfill{background:linear-gradient(90deg,#2d6f66,#7ccdbb)}
+.sc-cell.sota{background:#7ccdbb}
+.sc-cell.tied{box-shadow:0 0 0 1.5px #4ea69a inset}
+.fchipf.seq{background:rgba(124,205,187,.4)}
+.glb .glbbox{background:radial-gradient(circle at 50% 38%,#f4fbf8 0,#e0f2ed 75%)}
+.thumb,.vfig,.vseqmain,.grid img,.grid video,.vthumbs .vfig img,.vstrip img{background:#e0f2ed}
+#mask{background:rgba(45,111,102,.3)}
+
+/* 评估体系页 */
+.mpage{--warn:#4ea69a;--bad:#2d6f66;--ok:#4ea69a;--spine:rgba(78,166,154,.3)}
+.mpage .mn{background:#2d6f66}
+.mpage .msub::before{background:#4ea69a;box-shadow:0 0 0 4px rgba(124,205,187,.35)}
+.mpage .msub span{background:#2d6f66}
+.mpage .mk-rule{color:#2d6f66;background:rgba(45,111,102,.1);border-color:rgba(45,111,102,.28)}
+.mpage .mk-vlm{color:#2d6f66;background:rgba(124,205,187,.32);border-color:rgba(78,166,154,.4)}
+.mpage .mk-embed{color:#2d6f66;background:#e0f2ed;border-color:rgba(78,166,154,.35)}
+.mpage .fchip.mul,.mpage .schip.fac,.mpage .scard .formula-box .term.mul{background:rgba(124,205,187,.3);color:#2d6f66;box-shadow:none}
+.mpage .schip.fac i{background:#4ea69a;color:#fff}
+.mpage .fchip.zero{background:rgba(45,111,102,.12);color:#2d6f66}
+.mpage .scard .formula-box .term.main{background:rgba(184,228,214,.6);box-shadow:0 0 0 1px #4ea69a inset}
+.mpage .fxv{background:rgba(184,228,214,.38)}

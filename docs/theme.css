@@ -1,0 +1,176 @@
+/* ===== 现代 App 卡片风: 浅灰底、白/柠檬黄/薰衣草紫/橙色大圆角卡片、黑色胶囊导航与按钮、Outfit + 思源黑体 (只改样式, 不改内容)
+   旧的像素田园主题备份在 theme_pixel_bak.css ===== */
+@import url("assets/fonts3/fonts.css");
+:root{
+  --bg:#f2f2ef; --panel:#fff; --panel2:#f4f4f2; --line:#e6e6e1;
+  --txt:#111; --muted:#6b6b6b; --accent:#111; --ok:#1f9d55; --warn:#e08a00; --bad:#e5484d;
+  --purple:#7b5cff; --blue:#3b82f6; --cyan:#0ea5b7;
+  --yellow:#f9e45b; --lav:#bda9ff; --orange:#ffb03f; --lime:#c8f43a; --pink:#f7aee6; --sky:#a9d0f7;
+  --r:26px; --tb:68px;
+  --ff:"Outfit","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+}
+html,body,button,input,select,textarea{font-family:var(--ff)}
+body{background:var(--bg);color:var(--txt);-webkit-font-smoothing:antialiased}
+code,pre,.chk,.qi .id{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+td.num,th.num,#qmatrix th,#qmatrix td,#qmatrix-calib th,#qmatrix-calib td{font-family:var(--ff);font-variant-numeric:tabular-nums}
+
+/* ---- 顶栏: 白色悬浮胶囊条, 选中项黑色胶囊 ---- */
+nav{position:sticky;top:10px;z-index:30;height:56px;margin:10px 16px 0;padding:0 8px 0 10px;gap:4px;
+  background:#fff;border:0;border-radius:999px;box-shadow:0 4px 18px rgba(0,0,0,.06)}
+nav .brand{display:flex;align-items:center;gap:8px;font-size:21px;font-weight:800;letter-spacing:-.5px;margin-right:14px;color:var(--txt)}
+nav .brand img{border-radius:10px}
+nav a.brand,nav a.brand:hover,nav a.brand.active{height:auto;padding:0 6px;background:none;color:var(--txt);font-size:21px;font-weight:800}
+nav .brand small{font-size:11px;font-weight:700;background:var(--yellow);color:#111;padding:2px 10px;border-radius:999px;letter-spacing:.2px}
+nav a{height:40px;padding:0 18px;border-radius:999px;border:0;color:#111;font-weight:600;font-size:14px}
+nav a:hover{background:var(--panel2);color:#111}
+nav a.active{background:#111;color:#fff;border:0;font-weight:700}
+.dsw{gap:4px;background:var(--panel2);border-radius:999px;padding:4px}
+.dsw button{height:34px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:#111;font-weight:600;font-size:13.5px}
+.dsw button:hover{background:#e7e7e3}
+.dsw button.on{background:var(--yellow);color:#111;font-weight:700}
+nav select{background:var(--panel2);border:0;border-radius:999px;color:#111}
+
+/* ---- 内容区 ---- */
+main{background:transparent;border:0;box-shadow:none;padding:26px 28px 70px;max-width:1440px}
+h1{font-size:44px;font-weight:800;letter-spacing:-1.5px;line-height:1.1;margin:6px 0 10px;color:#111}
+h2{font-size:28px;font-weight:800;letter-spacing:-.8px;margin:38px 0 14px;padding:0;border:0;color:#111}
+h3{font-size:17px;font-weight:700;letter-spacing:-.2px}
+p{font-size:14.5px;line-height:1.75}
+a{color:#111}
+code{color:#4b2fd6;background:#efeaff;border:0;border-radius:8px;padding:1px 7px}
+mark{background:var(--yellow);color:#111;border-radius:4px}
+
+/* ---- 卡片 / 表格 / 面板: 白底大圆角, 无粗边框 ---- */
+table,.card,.hero>div,.lcard,.pen,.qbox,.qmeta,.chip,.traj,.vseq,details.instr,details.ev{
+  background:#fff;border:0;border-radius:var(--r);box-shadow:none}
+table{border-collapse:separate;border-spacing:0;overflow:hidden}
+.twrap{margin:12px 0 14px;border:0;border-radius:var(--r);background:#fff;overflow-x:auto;overflow-y:hidden;box-shadow:none}
+.twrap>table{border:0;border-radius:0;background:transparent;margin:0;overflow:visible}
+th{background:#fff;color:var(--muted);font-weight:600;font-size:12px;letter-spacing:.2px;border-bottom:1px solid var(--line);padding:14px 12px}
+td{border-bottom:1px solid #efefeb;padding:11px 12px}
+tbody tr:hover td{background:#fbfbf6}
+tr:last-child td{border-bottom:0}
+#qmatrix td:first-child,#qmatrix th:first-child,#qmatrix-calib td:first-child,#qmatrix-calib th:first-child{border-right:1px solid var(--line);background:#fff;background-clip:padding-box}
+td.c1{background:var(--panel2);font-weight:700} td.c2{background:#fafaf8}
+td.c1,td.c2{border-right:1px solid var(--line)}
+tr.tot td{background:var(--panel2);font-weight:700}
+
+/* 数字卡片: 轮换高饱和色块, 黑字大数字 */
+.cards{gap:14px}
+.card{padding:16px 20px;min-width:140px;border-radius:24px}
+.card:nth-child(4n+1){background:var(--yellow)}
+.card:nth-child(4n+2){background:var(--lav)}
+.card:nth-child(4n+3){background:var(--orange)}
+.card:nth-child(4n+4){background:#fff}
+.card .k,.card .u{color:rgba(0,0,0,.6);font-weight:600}
+.card .v{font-size:32px;font-weight:800;letter-spacing:-1px;color:#111}
+.hero .big{background:var(--yellow);border:0}
+.hero .big .v{color:#111}
+.hero .rk1{background:#dff5e6;border:0}
+.hero .rk1 .v{color:#1f7a45}
+.lhead{background:var(--panel2);border-bottom:0;border-radius:18px 18px 0 0}
+.callout{background:#efeaff;border:0;border-left:0;border-radius:22px;padding:14px 18px}
+.callout.warn{background:#fff1dc}
+details.instr{border-left:0}
+details.instr>summary{color:#111;background:transparent;font-weight:700;padding:13px 18px}
+details.instr>summary:hover{background:var(--panel2)}
+details.instr .instr-body{border-top:1px solid var(--line)}
+details.ev{background:var(--panel2)}
+
+/* ---- 进度条 / 标签 / 胶囊 ---- */
+.bar,.tbg{background:#ececE8;border:0;height:8px;border-radius:999px}
+.bar>i,.tfill{border-radius:999px;background:#111}
+.tag{border:0;background:var(--panel2);color:#333;border-radius:999px;padding:3px 10px;font-weight:600}
+.pill{border:0;border-radius:999px;padding:3px 10px}
+.pill.ok{background:#d9f7e4;color:#127a3f}.pill.warn{background:#fff0c7;color:#9a5b00}
+.pill.bad{background:#ffe0e0;color:#b4262b}.pill.na{background:var(--panel2);color:var(--muted)}
+
+/* ---- 标签页 / 分段按钮: 灰底胶囊组, 选中黑色 ---- */
+.tabs{background:var(--bg);border-bottom:0;position:sticky;top:calc(var(--tb) + 4px);z-index:25;padding:6px 0}
+.tab{border:0;border-radius:999px;margin:2px 3px;color:#111;font-weight:600;padding:8px 18px;background:#fff}
+.tab:hover{background:#e7e7e3}
+.tab.on{background:#111;color:#fff;box-shadow:none}
+.seg{border:0;border-radius:999px;background:#fff;color:#111;font-weight:600;box-shadow:none}
+.seg:hover{background:#e7e7e3}
+.seg.on{background:#111;color:#fff;box-shadow:none}
+.vn{background:var(--yellow);color:#111;border:0;border-radius:999px}
+.fchipf{border:0;background:#fff;border-radius:999px}.fchipf.seq{background:#fff0c7}
+.chip{border-radius:999px}
+
+/* ---- 图片 / 视频 / 3D ---- */
+.thumb,.vfig,.vseqmain,.grid img,.grid video{background:#ececE8;border:0;border-radius:18px}
+.thumb{border-radius:16px}
+.vfig{border:0;border-radius:20px;overflow:hidden;box-shadow:none;background:#fff}
+.vfig figcaption{background:#fff;border-top:0;font-weight:600}
+.vstrip img{border:0;border-radius:12px}
+.glb .glbbox{background:linear-gradient(180deg,#fafaf7,#ececE8);border:0;border-radius:24px}
+.glb .glbbtn{background:#111;color:#fff;border:0;border-radius:999px;font-weight:700}
+.glb .u a,.qi .qgo{color:#111;font-weight:700}
+
+/* ---- 排行榜 ---- */
+.mico{background:#fff;border:1px solid var(--line);border-radius:12px}
+.sc-cell{border-radius:999px}
+.sc-cell.sota{background:var(--yellow);color:#111;border:0;box-shadow:none}
+.sc-cell.tied{box-shadow:0 0 0 1.5px #d6d6d1 inset}
+tr.top1 td,tr.top2 td,tr.top3 td{background:none}
+tr.top1 td:first-child{box-shadow:inset 6px 0 0 var(--yellow)}
+tr.top2 td:first-child{box-shadow:inset 6px 0 0 var(--lav)}
+tr.top3 td:first-child{box-shadow:inset 6px 0 0 var(--orange)}
+a.scorelink:hover{outline:2px solid #111;border-radius:12px}
+
+/* ---- 抽屉 ---- */
+#mask{background:rgba(17,17,17,.35);z-index:40}
+#drawer{z-index:41;background:var(--bg);border-left:0;border-radius:28px 0 0 28px;overflow:hidden}
+#dh,#df{background:#fff;border:0}
+#dh .t{font-size:20px;font-weight:800;letter-spacing:-.4px}
+#dh input{background:var(--panel2);border:0;border-radius:999px;color:#111;padding:9px 16px}
+#df button{background:#111;color:#fff;border:0;border-radius:999px;font-weight:700;padding:6px 16px}
+.qi{border-bottom:1px solid var(--line)}
+.qi:hover{background:#fbfbf6}
+.step.assistant{border-left-color:var(--lav)}.step.tool{border-left-color:var(--lime)}.step.user{border-left-color:var(--orange)}
+
+/* ---- 评估体系页: 方块卡片换成白底大圆角, 去细边框 ---- */
+.mnav a{border:0;background:#fff;border-radius:999px;font-weight:600}
+.mnav a:hover{background:#111;color:#fff}
+.mnav a b{background:var(--yellow);color:#111;border-radius:999px}
+.mn{background:#111;color:#fff;border:0}
+.fact,.formula-box,.fcard,.mod .mb>table:first-child{border:0;border-radius:22px;background:#fff}
+.fact b{font-weight:800}
+.fcard.gate{background:#fff;box-shadow:inset 0 0 0 2px var(--lime)}
+.fcard.agg{background:var(--lav)}
+.formula-box .term{border:0;background:var(--panel2);border-radius:999px}
+.wstack{border-radius:999px;overflow:hidden}
+.sn{background:#111;color:#fff;border:0}
+.hero .v,.chip .v,.lhead .sc,.card .v{font-family:var(--ff);font-weight:800;letter-spacing:-1px}
+
+/* ---- 视觉证据 · 模型交付的成品: 视频一行(每个 ≥340px 自动换行), 图片在下方通栏网格, 不再挤成窄长列 ---- */
+.vdeliv{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;align-items:start}
+.vdeliv .vvid{width:auto}
+.vvid video{max-height:none;aspect-ratio:16/9;object-fit:contain;background:#111}
+.vthumbs{grid-column:1/-1;min-width:0;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.vthumbs .vfig img{aspect-ratio:4/3;object-fit:contain;background:#e9e9e4}
+.vfig figcaption{font-family:var(--ff);font-size:12px;padding:7px 12px;color:#444}
+.vseq{border:0;border-radius:var(--r);padding:16px;gap:18px}
+.vseqmain{border-radius:18px;background:#e9e9e4}
+.vstrip{gap:8px}.vstrip img{background:#e9e9e4}
+
+/* ---- 单题页: 切换模型的分数胶囊条 ---- */
+.mswrap{margin:2px 0 14px}
+.mswlbl{font-size:12px;color:var(--muted);font-weight:600;margin:0 0 8px 2px}
+.mswitch{display:flex;flex-wrap:wrap;gap:5px}
+.msw{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#111;border:0;border-radius:999px;
+  padding:3px 12px 3px 3px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .15s,transform .08s}
+.msw:hover{background:#e7e7e3}
+.msw:active{transform:scale(.97)}
+.msw b{font-variant-numeric:tabular-nums;font-weight:800;font-size:12.5px;color:#111}
+.msw .mico{border:0;border-radius:999px}
+.msw.on{background:#111;color:#fff;cursor:default}
+.msw.on b{color:var(--yellow)}
+.msw.na{color:var(--muted)}.msw.na b{color:var(--muted)}
+
+/* ---- 3D 预览: 室内 / 外部视角切换 ---- */
+.glb .k{display:flex;align-items:center;gap:10px}
+.glbmode{margin-left:auto;display:inline-flex;gap:3px;background:var(--panel2);border-radius:999px;padding:3px}
+.glbmode button{border:0;background:transparent;border-radius:999px;padding:3px 12px;font:inherit;font-size:12px;font-weight:600;color:#111;cursor:pointer}
+.glbmode button:hover{background:#e7e7e3}
+.glbmode button.on{background:#111;color:#fff}

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <!-- Left vertical leg -->
+  <polygon points="14,82 14,22 32,22 32,82" fill="#112532"/>
+  <!-- Left diagonal descending (Orange) -->
+  <polygon points="14,22 32,22 58,64 42,64" fill="#E0680E"/>
+  <!-- Subtle fold shadow triangle -->
+  <polygon points="32,22 32,48 42,64" fill="#112532" opacity="0.16"/>
+  <!-- Right diagonal ascending (Amber Gold) -->
+  <polygon points="42,64 58,64 86,22 68,22" fill="#F4B044"/>
+  <!-- Right vertical leg (Deep Navy) -->
+  <polygon points="68,22 86,22 86,82 68,82" fill="#112532"/>
+  <!-- Top right overlap bevel for crisp 3D depth -->
+  <polygon points="68,22 86,22 68,49" fill="#E0680E"/>
+</svg>

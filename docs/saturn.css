@@ -1,0 +1,99 @@
+/* 11-17 Saturn 色卡: #B497C1 紫 / #F9E3A5 奶黄 / #FDE8EC 浅粉 / #F6C3D0 粉
+   浅粉做页面底(首页同一张渐变); 色卡没有深色, 文字用加深的紫 #5e4670, 结构强调用 #9a7aab / #6e5283。
+   粉、奶黄做第二、第三强调; SOTA 用深紫底 + 奶黄标。在 pal5.css 之后加载; 换回上一版把这一行改成 lilac.css?v=2 */
+:root{
+  --bg:#fdeff2; --panel:#fef8fa; --panel2:#fdf1f5; --line:#e3d3ea;
+  --txt:#5e4670; --ink:#5e4670; --accent:#5e4670; --muted:#86729a;
+  --soft-line:rgba(94,70,112,.12);
+  --sp:#b497c1; --sy:#f9e3a5; --sl:#fde8ec; --sk:#f6c3d0;
+  --deep:#9a7aab; --mint2:#9a7aab; --naples:#9a7aab; --klein:#6e5283; --klein2:#9a7aab;
+  --mintc:#e3d3ea; --mint:#e3d3ea; --aqua:#f6c3d0; --lake:#f6c3d0; --grass:#f9e3a5; --lime:#f9e3a5;
+  --rice:#fdf3e0; --orange:#f9e3a5; --fog:#f7e9f0; --sky:#f7e9f0; --lav:#f7e9f0;
+  --yellow:#f9e3a5; --purple:#6e5283; --blue:#9a7aab; --cyan:#f6c3d0;
+  --ok:#7e9a6a; --warn:#b98a2e; --bad:#c0577a;
+  --heat:180,151,193; --glow:rgba(180,151,193,.3);
+  /* 六层填充色(色条、圆点)与文字色(评估体系第 4 节按维度区分) */
+  --l1:#b497c1; --l2:#f6c3d0; --l3:#f9e3a5; --l4:#cdb8d8; --l6:#f1cfe0; --l7:#fbeec9;
+  --lt1:#7e5f93; --lt2:#c0577a; --lt3:#9a741c; --lt4:#5e4670; --lt6:#a35d96; --lt7:#6d6aa8;
+  --hm-grad:radial-gradient(ellipse 70% 62% at 50% 48%,#fffafb 0,#fef1f4 55%,#fae2e9 100%);
+  --hm-title:#b497c1;
+  --page-bg:var(--noise) fixed,var(--hm-grad) fixed,#fef1f4;
+}
+body{background:var(--page-bg)}
+.mpage{--ink2:#5e4670;--rule:rgba(94,70,112,.16)}
+table,.card:nth-child(4n+4),.lcard,.twrap,details.instr,.fact,.formula-box,.fcard,.qbox,.qmeta,.traj,.vseq{background:rgba(255,255,255,.36)}
+.card:nth-child(4n+3) .v,.hero .rk1 .v{color:#5e4670}
+.card:nth-child(4n+3) .k,.card:nth-child(4n+3) .u,.hero .rk1 .k,.hero .rk1 .u{color:rgba(94,70,112,.72)}
+
+code{color:#6e5283;background:rgba(154,122,171,.14)}
+mark{background:#e3d3ea;color:var(--ink)}
+
+.card:nth-child(4n+1){background:#e3d3ea;border-color:transparent}
+.card:nth-child(4n+2),.card:nth-child(4n+4){background:#f7e9f0;border-color:#e3d3ea}
+.card:nth-child(4n+3){background:#b497c1;border-color:transparent}
+.hero .big{background:#e3d3ea}
+.hero .rk1{background:#b497c1}
+.callout{background:rgba(247,233,240,.75);border-left-color:#9a7aab}
+.mico{background:#f7e9f0;border-color:#e3d3ea}
+
+tr.top1 td:first-child{box-shadow:inset 5px 0 0 #6e5283}
+tr.top2 td:first-child{box-shadow:inset 5px 0 0 #9a7aab}
+tr.top3 td:first-child{box-shadow:inset 5px 0 0 #b497c1}
+.bar>i,.tfill{background:linear-gradient(90deg,#6e5283,#b497c1)}
+.sc-cell.sota{background:#b497c1}
+.sc-cell.tied{box-shadow:0 0 0 1.5px #9a7aab inset}
+.fchipf.seq{background:rgba(180,151,193,.4)}
+.glb .glbbox{background:radial-gradient(circle at 50% 38%,#fdf6f8 0,#f7e9f0 75%)}
+.thumb,.vfig,.vseqmain,.grid img,.grid video,.vthumbs .vfig img,.vstrip img{background:#f7e9f0}
+#mask{background:rgba(110,82,131,.3)}
+
+/* 评估体系页 */
+.mpage{--warn:#9a7aab;--bad:#6e5283;--ok:#9a7aab;--spine:rgba(154,122,171,.3)}
+.mpage .mn{background:#6e5283}
+.mpage .msub::before{background:#9a7aab;box-shadow:0 0 0 4px rgba(180,151,193,.35)}
+.mpage .msub span{background:#6e5283}
+.mpage .mk-rule{color:#6e5283;background:rgba(110,82,131,.1);border-color:rgba(110,82,131,.28)}
+.mpage .mk-vlm{color:#6e5283;background:rgba(180,151,193,.32);border-color:rgba(154,122,171,.4)}
+.mpage .mk-embed{color:#6e5283;background:#f7e9f0;border-color:rgba(154,122,171,.35)}
+.mpage .fchip.zero{background:rgba(110,82,131,.12);color:#6e5283}
+.mpage .scard .formula-box .term.main{background:rgba(227,211,234,.6);box-shadow:0 0 0 1px #9a7aab inset}
+.mpage .fxv{background:rgba(227,211,234,.38)}
+
+/* 第二、第三强调: 粉 / 奶黄 */
+tr.top2 td:first-child{box-shadow:inset 5px 0 0 #e899ae}
+tr.top3 td:first-child{box-shadow:inset 5px 0 0 #ecc85f}
+.card:nth-child(4n+2){background:#f9e3a5;border-color:transparent}
+.card:nth-child(4n+3){background:#f6c3d0;border-color:transparent}
+.bar>i,.tfill{background:linear-gradient(90deg,#9a7aab,#d9c4e2)}
+.mpage .mk-vlm{color:#9e3f63;background:rgba(246,195,208,.55);border-color:rgba(232,153,174,.6)}
+.mpage .mk-embed{color:#7d5d12;background:rgba(249,227,165,.6);border-color:rgba(236,200,95,.6)}
+.mpage .fchip.mul,.mpage .schip.fac,.mpage .scard .formula-box .term.mul,.mpage .srcb.fac{background:rgba(246,195,208,.55);color:#8e3a5c;box-shadow:none}
+.mpage .schip.fac i{background:#e899ae;color:#fff}
+
+/* SOTA: 深紫底白字 + 奶黄 ★SOTA 小标, 在浅紫热力格上一眼能看出 */
+.sc-cell.sota{background:#6e5283!important;color:#fff!important;box-shadow:0 0 0 2px #f9e3a5,0 2px 8px rgba(110,82,131,.35)!important;font-weight:800}
+.sc-cell .sotab{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;background:#f9e3a5;color:#6e5283;font-size:9.5px;font-weight:800;letter-spacing:.4px;vertical-align:2px}
+.sc-cell.tied{box-shadow:0 0 0 1.5px #b497c1 inset!important}
+
+/* 评估体系第 4 节: 各维度用不同文字色区分(--ct 由 app_method.js 按层写入), 卡片仍是平的 */
+.mpage .lyc .lyh b,.mpage .lyc .lyw,.mpage .mlay .lhead .nm,.mpage .mlay .lhead .sc,.mpage .mlay .mch b,.mpage .mlay .mcw{color:var(--ct,var(--ink2))}
+/* 层编号小块(第 4 节、数据来源)与第 2 节六层权重条同色: 底 --l*, 字 --ink */
+.mpage .lyid,.mpage .lyc .lyid,.mpage .mlay .lyid,.mpage .srcb:not(.fac){background:var(--c,#8b949e)!important;color:var(--ink)!important;box-shadow:none}
+.mpage .wstack div{color:var(--ink)}
+.mpage .mlay .mcbar i{background:var(--ct,var(--ink2))}
+.mpage .mlay .mcw small{color:var(--muted)}
+
+/* 触控板: 左右滑不触发前进/后退; 上下滑到顶/底时整页不再弹性回弹(顶栏和背景跟着晃)。Chrome/Edge/Firefox 生效, Safari 不认 */
+html,body{overscroll-behavior:none}
+.twrap{overscroll-behavior-x:none}
+
+/* 滚动条: 整页及页内横向/纵向滚动区, 跟随 Saturn 色卡 —— 无轨道底色, 圆角紫色胶囊滑块(四周留透明边, 看起来悬浮), 悬停/拖动加深为 --klein。
+   对比弹窗和预览弹窗在各自 JS 里有更具体的同款规则。
+   Chrome 121+ 一旦设置 scrollbar-color 就忽略 ::-webkit-scrollbar, 所以标准属性只给不支持 webkit 伪元素的浏览器(Firefox) */
+::-webkit-scrollbar{width:14px;height:14px}
+::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(var(--heat),.5);border:4px solid transparent;border-radius:999px;background-clip:padding-box;min-height:48px}
+::-webkit-scrollbar-thumb:hover{background-color:rgba(var(--heat),.8)}
+::-webkit-scrollbar-thumb:active{background-color:var(--klein,#6e5283)}
+::-webkit-scrollbar-button{display:none;width:0;height:0}
+@supports not selector(::-webkit-scrollbar){html{scrollbar-width:thin;scrollbar-color:rgba(var(--heat),.6) transparent}}

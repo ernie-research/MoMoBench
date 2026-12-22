@@ -1,0 +1,32 @@
+{
+  "_doc": "V3.1.9 custom-property alias table. Keys are the exact control identifiers a rubric's has_custom_prop check requires (args.props). Values are extra accepted spellings of the SAME control, so a model that builds the required adjustable control under a sensible synonym is not failed by name alone. Matching is case/space/underscore-insensitive and also accepts token-subset/prefix forms, so this table only needs the semantically-different phrasings that normalization cannot recover. Only used for the 7 tasks whose rubrics contain has_custom_prop; it never weakens the requirement that the control must exist.",
+  "props": {
+    "debris_amount": ["dust amount", "debris count", "particle amount"],
+    "ember_intensity": ["ember brightness", "ember strength", "ember glow"],
+    "cloud_swirl": ["cloud rotation", "swirl", "nebula swirl"],
+    "nebula_brightness": ["nebula glow", "nebula intensity", "nebula emission"],
+    "spin_speed": ["rotation speed", "spin rate", "rotate speed"],
+    "display_off": ["screen off", "panel off", "display power", "display state"],
+    "flame_length": ["rs25 flame length", "exhaust length", "flame size"],
+    "venting": ["second stage venting", "stage2 venting", "vent strength", "vent"],
+    "smoke_turbulence": ["smoke turbulence", "turbulence"],
+    "heat_shimmer": ["shimmer", "heat distortion", "heat haze", "heat shimmer"],
+    "tower_light": ["tower lighting", "tower light power", "tower light"],
+    "dust_density": ["dust density", "gas density"],
+    "volume_softness": ["volumetric softness", "volume softness"],
+    "star_count": ["star count", "star density"],
+    "core_balance": ["blue crimson balance", "blue red balance", "core brightness balance", "blue core brightness"],
+    "void_contrast": ["void gas contrast", "gas void contrast", "void contrast"],
+    "wind_direction": ["wind dir", "wind angle"],
+    "bend_amount": ["bend strength", "bend factor", "bend"],
+    "gust_pulse": ["gust strength", "gust"],
+    "cloud_density": ["cloud thickness", "cloud density"],
+    "light_warmth": ["warmth", "color temperature", "light temperature"],
+    "haze": ["atmospheric haze", "haze"],
+    "mirror_light": ["reflection light", "mirror light"],
+    "spray_amount": ["spray density", "spray"],
+    "vapor_density": ["vapor density", "vapor"],
+    "condensation_timing": ["condensation time", "condensation"],
+    "time": ["timeline", "frame", "clock"]
+  }
+}

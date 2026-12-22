@@ -1,0 +1,223 @@
+/* 评估体系介绍: 模块化版式 */
+.mintro{color:var(--muted);margin:2px 0 14px}
+.mnav{position:sticky;top:var(--tb);z-index:5;display:flex;flex-wrap:wrap;gap:8px;padding:10px 0;margin:6px 0 4px;background:var(--bg);border-bottom:1px solid var(--line)}
+.mnav a{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--muted);font-size:12.5px;cursor:pointer;text-decoration:none}
+.mnav a:hover{border-color:var(--accent);color:var(--txt)}
+.mnav a b{font-family:ui-monospace,monospace;font-size:11px;color:var(--accent);font-weight:700}
+.mod{margin:26px 0 0;scroll-margin-top:120px}
+[id^="lay-"]{scroll-margin-top:110px}
+.mh{display:flex;align-items:flex-start;gap:14px;margin-bottom:12px}
+.mn{flex:none;width:34px;height:34px;border-radius:9px;background:var(--panel2);border:1px solid var(--line);color:var(--accent);font-family:ui-monospace,monospace;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.mt{font-size:17px;font-weight:650;line-height:1.3}
+.ml{color:var(--muted);font-size:13px;line-height:1.65;margin-top:3px}
+.mb>table:first-child{margin-top:0}
+.mb p.muted{font-size:12.5px}
+.facts{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:0 0 14px}
+.fact{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.fact b{display:block;font-size:13.5px;margin-bottom:4px}
+.fact span{color:var(--muted);font-size:12.5px;line-height:1.6}
+.formula-box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 14px;font-size:14px;line-height:1.9}
+.formula-box .op{color:var(--muted);margin:0 6px}
+.formula-box .term{display:inline-block;padding:2px 10px;border-radius:7px;background:var(--panel2);border:1px solid var(--line)}
+.formula-box .note{display:block;margin-top:6px;color:var(--muted);font-size:12.5px;line-height:1.7}
+.wstack{display:flex;height:30px;border-radius:8px;overflow:hidden;border:1px solid var(--line);margin:0 0 8px}
+.wstack div{display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:650;color:#0f1115;white-space:nowrap;overflow:hidden}
+.wleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted)}
+.wleg .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,2.6fr) 28px minmax(0,1.1fr);align-items:stretch}
+.fcol{display:flex;flex-direction:column;gap:10px;min-width:0}
+.fh{font-size:11.5px;letter-spacing:.6px;color:var(--muted);font-weight:650;text-transform:uppercase;padding-left:2px}
+.farrow{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px;padding-top:24px}
+.fcard{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px 15px;flex:1;position:relative}
+/* 宽屏: 箭头挂在入口卡右侧、汇总卡左侧, 跟着卡片垂直居中; 中间两列 .farrow 只占位 */
+.flow>.farrow{visibility:hidden}
+.fcard.gate::after,.fcard.agg::before{content:"→";position:absolute;top:50%;width:28px;margin-top:-.5em;text-align:center;
+  color:var(--muted);font-size:20px;line-height:1}
+.fcard.gate::after{right:-29px}
+.fcard.agg::before{left:-29px}
+.fcard.gate{border-top:3px solid var(--ok)}
+.fcard.agg{border-top:3px solid var(--accent)}
+.frow{display:flex;gap:14px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 14px;border-left:3px solid var(--line)}
+.frow.fac{border-left-color:var(--warn)}
+.sn{flex:none;width:26px;height:26px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);color:var(--accent);font-family:ui-monospace,monospace;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
+.fbody{flex:1;min-width:0}
+.fbody b{display:block;font-size:14px;margin-bottom:3px}
+.fbody span.d{display:block;color:var(--muted);font-size:12.5px;line-height:1.65}
+.fcard .d{color:var(--muted);font-size:12.5px;line-height:1.65;display:block;margin-top:4px}
+.fout{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.fchip{display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);font-size:11.5px;color:var(--txt);white-space:nowrap}
+.fchip i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.fchip.mul{border-color:var(--warn);color:var(--warn)}
+.fchip.zero{border-color:var(--bad);color:var(--bad)}
+@media (max-width:1100px){.flow{grid-template-columns:1fr}.farrow{padding:0;height:28px;transform:rotate(90deg)}
+  .flow>.farrow{visibility:visible}.fcard.gate::after,.fcard.agg::before{display:none}}
+.mlay .lhead .sc{font-size:15px}
+.lnote{padding:9px 16px;border-top:1px solid var(--line);background:var(--panel2);color:var(--muted);font-size:12.5px;line-height:1.65}
+.mtags{border-top:1px solid var(--line);padding:14px 16px 6px}
+.mtt{font-weight:650;font-size:13.5px}
+.mtl{color:var(--muted);font-size:12.5px;line-height:1.65;margin:4px 0 10px}
+@media (max-width:1400px){.facts{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:1000px){.facts{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.facts{grid-template-columns:1fr}}
+
+/* ---- 评估体系页统一字号: 标题 20 / 小标题 15 / 正文 14 / 标签 12.5 ---- */
+.mpage{--fs-body:14px;--fs-sub:15px;--fs-lbl:12.5px;--lh:1.75}
+.mpage .mnav{gap:6px;padding:12px 0}
+.mpage .mnav a{font-size:13px;padding:6px 14px 6px 6px}
+.mpage .mnav a b{font-size:12px}
+.mpage .mod{margin:44px 0 0}
+.mpage .mod:first-of-type{margin-top:24px}
+.mpage .mh{gap:14px;padding-bottom:14px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.mpage .mn{width:36px;height:36px;font-size:15px}
+.mpage .mt{font-size:20px;font-weight:700;letter-spacing:-.2px;line-height:1.35}
+.mpage .ml{font-size:var(--fs-body);line-height:var(--lh);margin-top:4px;max-width:960px}
+.mpage p,.mpage .mnote{font-size:var(--fs-body);line-height:var(--lh)}
+.mpage .mnote{color:var(--muted);margin:0 0 12px;max-width:1000px}
+.mpage ul.mnote{margin:14px 0 0;padding-left:20px}
+.mpage ul.mnote li{margin:4px 0}
+.mpage ul.mnote b,.mpage .mnote strong{color:var(--txt)}
+.mpage .mb table{font-size:var(--fs-body);line-height:var(--lh)}
+.mpage .mb th{font-size:var(--fs-lbl);padding:11px 14px}
+.mpage .mb td{padding:12px 14px}
+.mpage .mb td:first-child{font-weight:600}
+.mpage code{font-size:.9em}
+.mpage .facts{gap:14px;margin-bottom:16px}
+.mpage .fact{padding:16px 18px}
+.mpage .fact b{font-size:var(--fs-sub);margin-bottom:6px}
+.mpage .fact span{font-size:var(--fs-body);line-height:var(--lh)}
+.mpage .formula-box{font-size:var(--fs-sub);padding:16px 18px;line-height:2.1}
+.mpage .formula-box .term{padding:3px 12px}
+.mpage .wstack{height:32px;margin-top:4px}
+.mpage .wstack div{font-size:var(--fs-lbl)}
+.mpage .fh{font-size:var(--fs-lbl);letter-spacing:.4px;margin-bottom:2px}
+.mpage .fcol{gap:12px}
+.mpage .fhd{display:flex;gap:10px;align-items:center}
+.mpage .fcard,.mpage .frow{padding:14px 16px}
+.mpage .sn{width:28px;height:28px;font-size:13px}
+.mpage .fbody b,.mpage .fcard b{font-size:var(--fs-sub);margin-bottom:4px}
+.mpage .fbody span.d,.mpage .fcard .d{font-size:var(--fs-body);line-height:var(--lh)}
+.mpage .fchip{font-size:var(--fs-lbl);padding:3px 10px}
+.mpage .mlay{margin:16px 0}
+.mpage .mlay .lhead{padding:14px 18px}
+.mpage .mlay .lhead .nm{font-size:var(--fs-sub);font-weight:700}
+.mpage .mlay .lhead .sc{font-size:var(--fs-sub);letter-spacing:0;display:inline-flex;align-items:baseline;gap:8px}
+.mpage .lw{color:var(--muted);font-size:var(--fs-lbl);font-weight:500;font-family:inherit}
+.mpage .lnote{font-size:var(--fs-body);line-height:var(--lh);padding:12px 18px}
+.mpage .mtags{padding:18px 18px 8px}
+.mpage .mtt{font-size:var(--fs-sub);font-weight:700}
+.mpage .mtl{font-size:var(--fs-body);line-height:var(--lh);margin:6px 0 12px}
+.mpage .kintro{padding:12px 18px;border-bottom:1px solid var(--line);color:var(--muted);font-size:var(--fs-body);line-height:var(--lh)}
+.mpage .kintro strong{color:var(--txt)}
+.mpage .ksub{display:flex;flex-direction:column;gap:3px;padding:14px 18px 10px;border-top:1px solid var(--line);font-size:var(--fs-body);line-height:var(--lh)}
+.mpage .kintro+.ksub{border-top:0}
+.mpage .ksub b{font-size:var(--fs-sub);color:var(--accent)}
+.mpage .ksub span{color:var(--muted)}
+/* 第 3 节: 小节标题 / 判定方式卡片 / 方式标签 */
+.mpage .msub{display:flex;align-items:baseline;gap:10px;margin:30px 0 12px;font-size:var(--fs-sub);font-weight:700;color:var(--txt)}
+.mpage .mb>.msub:first-child{margin-top:4px}
+.mpage .msub span{color:var(--accent);font-variant-numeric:tabular-nums}
+.mpage .kgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.mpage .kcol{display:flex;flex-direction:column;gap:14px}
+.mpage .kcol .kcard{flex:1}
+.mpage .kcard{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;font-size:var(--fs-body);line-height:var(--lh)}
+.mpage .kcard p{margin:0;color:var(--muted)}
+.mpage .kcard .kh .mk{font-size:var(--fs-sub);padding:3px 10px}
+.mpage .kcard dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px}
+.mpage .kcard dt{font-weight:700;color:var(--txt);white-space:nowrap}
+.mpage .kcard dd{margin:0;color:var(--muted)}
+.mpage .kcard .kfoot{font-size:var(--fs-lbl)}
+.mpage .kcard .kuse{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:var(--fs-lbl);color:var(--muted)}
+.mpage .mk{display:inline-block;padding:1px 8px;border-radius:999px;font-size:var(--fs-lbl);font-weight:600;white-space:nowrap;border:1px solid transparent;margin:1px 0}
+.mpage .mk-rule{color:#7fb2ff;background:rgba(59,120,216,.14);border-color:rgba(59,120,216,.35)}
+.mpage .mk-embed{color:#c3a6ff;background:rgba(122,86,200,.16);border-color:rgba(122,86,200,.38)}
+.mpage .mk-vlm{color:var(--accent);background:rgba(246,203,29,.10);border-color:rgba(246,203,29,.32)}
+@media (max-width:1100px){.mpage .kgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* 第 3 节卡片化: 3.2 层卡 / 3.3 指标卡 / L4 标签卡 / 3.4 门禁与因子卡。--c 是所属层的颜色 */
+.mpage .lyid{flex:none;min-width:30px;height:24px;padding:0 7px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font:700 12px/1 ui-monospace,monospace;color:#fff;background:var(--c,#8b949e)}
+.mpage .lgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.mpage .lyc{position:relative;display:flex;flex-direction:column;gap:10px;padding:20px 18px 16px;border-radius:14px;background:var(--panel);box-shadow:0 0 0 1px var(--line) inset;overflow:hidden;font-size:var(--fs-body);line-height:var(--lh)}
+.mpage .lyc::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--c)}
+.mpage .lyh{display:flex;align-items:center;gap:10px}
+.mpage .lyh b{font-size:var(--fs-sub);font-weight:700}
+.mpage .lyw{margin-left:auto;font:800 24px/1 var(--ff);letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.mpage .lyw.t{font-size:var(--fs-lbl);font-weight:600;letter-spacing:0;color:var(--muted)}
+.mpage .lyc p{margin:0;color:var(--muted);flex:1}
+.mpage .lyk{display:flex;flex-wrap:wrap;gap:6px;padding-top:10px;border-top:1px solid var(--line);font-size:var(--fs-lbl)}
+.mpage .mlay .lhead{gap:12px;box-shadow:inset 0 3px 0 var(--c)}
+.mpage .mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:16px 18px 18px}
+.mpage .mcard{display:flex;flex-direction:column;gap:8px;padding:14px 16px;border-radius:12px;background:var(--panel2);box-shadow:0 0 0 1px var(--line) inset;font-size:var(--fs-body);line-height:var(--lh)}
+.mpage .mch{display:flex;align-items:baseline;gap:10px}
+.mpage .mch b{font-weight:700;line-height:1.45}
+.mpage .mcw{margin-left:auto;flex:none;font:800 18px/1 var(--ff);font-variant-numeric:tabular-nums}
+.mpage .mcw small{font-size:11px;font-weight:500;color:var(--muted);margin-left:3px}
+.mpage .mcbar{height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.mpage .mcbar i{display:block;height:100%;border-radius:2px;background:var(--c)}
+.mpage .mcard p{margin:0;color:var(--muted);flex:1}
+.mpage .mck{display:flex;flex-wrap:wrap;gap:6px}
+.mpage .tgrid{display:grid;gap:14px;margin-bottom:14px}
+.mpage .tgrid.big{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mpage .tgrid.small{grid-template-columns:repeat(4,minmax(0,1fr))}
+.mpage .tcard{display:flex;flex-direction:column;gap:10px;padding:14px 16px;border-radius:12px;background:var(--panel2);box-shadow:0 0 0 1px var(--line) inset;font-size:var(--fs-body);line-height:var(--lh)}
+.mpage .tch{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.mpage .tch code{font-weight:700;color:var(--accent)}
+.mpage .tch b{font-weight:700}
+.mpage .tfm{padding:8px 12px;border-radius:8px;background:var(--panel);box-shadow:0 0 0 1px var(--line) inset;font-weight:600;font-size:13.5px;line-height:1.5;color:var(--txt)}
+.mpage .tfm,.mpage .tdl code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.mpage .tdl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;flex:1;align-content:start}
+.mpage .tdl dt{font-weight:600;color:var(--txt);white-space:nowrap}
+.mpage .tdl dd{margin:0;color:var(--muted)}
+.mpage .small .tdl{grid-template-columns:1fr;gap:2px}
+.mpage .small .tdl dd{margin-bottom:6px}
+.mpage .tz{display:flex;align-items:baseline;gap:8px;padding-top:10px;border-top:1px solid var(--line);font-size:var(--fs-lbl);color:var(--muted)}
+.mpage .tz .fchip{flex:none}
+.mpage .fxgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.mpage .fxc{display:flex;flex-direction:column;gap:10px;padding:18px 18px 16px;border-radius:14px;background:var(--panel);box-shadow:inset 0 3px 0 var(--warn),0 0 0 1px var(--line) inset;font-size:var(--fs-body);line-height:var(--lh)}
+.mpage .fxc.gate{box-shadow:inset 0 3px 0 var(--bad),0 0 0 1px var(--line) inset}
+.mpage .fxh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.mpage .fxh b{font-size:var(--fs-sub);font-weight:700}
+.mpage .fxc p{margin:0;color:var(--muted)}
+.mpage .fxl{display:flex;flex-direction:column;align-items:stretch;gap:6px}
+.mpage .fxl .fchip{align-self:flex-start}
+.mpage .fxv{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:6px 10px;border-radius:8px;background:var(--panel2);font-size:var(--fs-lbl)}
+.mpage .fxv em{font-style:normal;color:var(--txt)}
+.mpage .fxv b{font:700 14px/1 var(--ff);font-variant-numeric:tabular-nums}
+.mpage .fxc p.fxn{font-size:var(--fs-lbl);margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
+/* 第 1 节: 两张要点卡 + 公式与权重卡;第 4 节: 数据来源卡。与第 3 节卡片同一套外观 */
+.mpage .facts .fact,.mpage .scard,.mpage .srcc{border:0;border-radius:14px;background:var(--panel);box-shadow:inset 0 3px 0 var(--naples,#f6cb1d),0 0 0 1px var(--line) inset}
+.mpage .facts .fact{padding:20px 18px 16px}
+.mpage .scard{display:flex;flex-direction:column;gap:10px;padding:20px 18px 16px}
+.mpage .sch{font-size:var(--fs-lbl);font-weight:650;color:var(--muted);letter-spacing:.3px}
+.mpage .scard .formula-box{margin:0 0 6px;padding:0;background:none;border:0;box-shadow:none;border-radius:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 0}
+.mpage .scard .formula-box .term{background:var(--panel2);box-shadow:0 0 0 1px var(--line) inset;border:0}
+.mpage .scard .formula-box .term.total{font-weight:700}
+.mpage .scard .formula-box .term.main{color:var(--naples,#f6cb1d);box-shadow:0 0 0 1px rgba(246,203,29,.35) inset;background:rgba(246,203,29,.08)}
+.mpage .scard .formula-box .term.mul{color:var(--warn);box-shadow:0 0 0 1px var(--warn) inset;background:none}
+.mpage .scard .wstack{margin:0}
+.mpage .scard p.snote{margin:4px 0 0;padding-top:10px;border-top:1px solid var(--line);color:var(--muted);font-size:var(--fs-lbl)}
+.mpage .srcgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.mpage .srcc{display:flex;flex-direction:column;gap:10px;padding:18px 18px 16px;font-size:var(--fs-body);line-height:var(--lh)}
+.mpage .srch{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.mpage .srch b{font-size:var(--fs-sub);font-weight:700;line-height:1.45}
+.mpage .srck{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;flex:none;font-size:var(--fs-lbl)}
+.mpage .srcc p{margin:0;color:var(--muted);flex:1}
+.mpage .srcl{display:flex;flex-wrap:wrap;gap:6px;padding-top:10px;border-top:1px solid var(--line)}
+.mpage .schip{display:inline-flex;align-items:center;gap:6px;padding:2px 9px 2px 3px;border-radius:999px;background:var(--panel2);box-shadow:0 0 0 1px var(--line) inset;font-size:var(--fs-lbl);white-space:nowrap}
+.mpage .schip i{font:700 11px/1 ui-monospace,monospace;font-style:normal;color:#fff;background:var(--c,#8b949e);padding:3px 6px;border-radius:999px}
+.mpage .schip.fac{box-shadow:0 0 0 1px var(--warn) inset;color:var(--warn)}
+.mpage .schip.fac i{background:var(--warn);color:#0f1115;font-family:inherit}
+/* 第 3、4 节所有卡片共用 4 列网格(间距 14px), .w2 占 2 列 */
+.mpage .w2{grid-column:span 2}
+@media (max-width:1100px){.mpage .lgrid,.mpage .tgrid.small,.mpage .fxgrid,.mpage .srcgrid,.mpage .mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.mpage .tgrid.big{grid-template-columns:1fr}}
+@media (max-width:640px){.mpage .lgrid,.mpage .tgrid.small,.mpage .fxgrid,.mpage .srcgrid,.mpage .mgrid,.mpage .kgrid{grid-template-columns:1fr}.mpage .w2{grid-column:auto}.mpage .tdl{grid-template-columns:1fr;gap:2px}}
+
+/* ---- 卡片边界强化: 描边提亮一档、面板底色比页面底略亮、加外投影, 卡片与黑底拉开层次 ---- */
+.mpage{--cbd:#2c4aa8;--cbd2:#22397f;--cbg:linear-gradient(180deg,#0d1532 0,#080c1a 100%);--csh:0 8px 22px rgba(0,0,0,.5)}
+.mpage .facts .fact,.mpage .scard,.mpage .srcc{background:var(--cbg);box-shadow:inset 0 3px 0 var(--naples,#f6cb1d),0 0 0 1px var(--cbd) inset,var(--csh)}
+.mpage .fxc{background:var(--cbg);box-shadow:inset 0 3px 0 var(--warn),0 0 0 1px var(--cbd) inset,var(--csh)}
+.mpage .fxc.gate{box-shadow:inset 0 3px 0 var(--bad),0 0 0 1px var(--cbd) inset,var(--csh)}
+.mpage .lyc{background:var(--cbg);box-shadow:0 0 0 1px var(--cbd) inset,var(--csh)}
+.mpage .kcard,.mpage .frow,.mpage .fcard:not(.agg){background:var(--cbg);border-color:var(--cbd);box-shadow:var(--csh)}
+.mpage .fcard.gate{border-top-color:var(--ok)}
+.mpage .frow.fac{border-left-color:var(--warn)}
+.mpage .lcard.mlay{border:1px solid var(--cbd);box-shadow:var(--csh)}
+.mpage .mcard,.mpage .tcard{box-shadow:0 0 0 1px var(--cbd2) inset}
