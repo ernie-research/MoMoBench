@@ -1257,7 +1257,7 @@ const RADAR_FAMILIES = [
   { key: "claude",   match: /^Claude/i,      colors: ["#1e7898"] },
   { key: "deepseek", match: /^DeepSeek/i,    colors: ["#e6a019", "#d48814"] },
   { key: "minimax",  match: /^MiniMax/i,     colors: ["#2a9d8f"] },
-  { key: "hunyuan",  match: /^Hunyuan/i,     colors: ["#3b82b6"] },
+  { key: "hunyuan",  match: /^(Hunyuan|Hy4)/i, colors: ["#3b82b6"] },
   { key: "ernie",    match: /^Ernie/i,       colors: ["#d9534f"] },
   { key: "mimo",     match: /^MiMo/i,        colors: ["#e89c31"] },
   { key: "glm",      match: /^GLM/i,         colors: ["#6c8ead", "#8ca8c2"] },

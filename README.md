@@ -103,55 +103,35 @@ Every delivery first passes an **L0 asset validity gate** and splits into two re
 Full 303-task evaluation across **15 frontier models with dedicated agent harnesses** and **4,545 valid deliveries** in isolated **Blender 5.0.1** containers, scored by the default 5-vote `DeepSeek-V4.1-Flash-1017` verifier.
 
 <p align="center">
-  <img src="assets/leaderboard_layers.png" alt="MoMoBench 15-Model Leaderboard and Six-Layer Profile" width="100%" />
+  <img src="assets/leaderboard_table.png" alt="MoMoBench Overall and Capability Leaderboard" width="100%" />
 </p>
 
-<br/>
-
-<div align="center">
-
-| Rank | Model | Tier | Final $T$ | Base $R$ | Retention $T/R$ | Environments | Objects | Characters |
-| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 🥇 | **GPT-6.2-Astra** | ![T1](https://img.shields.io/badge/-Tier_1-112532?style=flat-square) | **0.7602** | 0.8369 | **90.8%** | 0.7518 | **0.7693** | 0.7645 |
-| 🥈 | **GPT-6.2-Sol** | ![T1](https://img.shields.io/badge/-Tier_1-112532?style=flat-square) | **0.7572** | **0.8438** | 89.7% | 0.7468 | 0.7488 | **0.7880** |
-| 🥉 | **GPT-6.1-Sol** | ![T1](https://img.shields.io/badge/-Tier_1-112532?style=flat-square) | **0.7460** | 0.8418 | 88.6% | **0.7572** | 0.7222 | 0.7551 |
-| 4 | **Claude Opus 5.5** | ![T1](https://img.shields.io/badge/-Tier_1-112532?style=flat-square) | **0.7411** | 0.8311 | 89.2% | 0.7336 | 0.7327 | 0.7664 |
-| 5 | **DeepSeek-V4.1-Flash-1214** | ![T2](https://img.shields.io/badge/-Tier_2-E0680E?style=flat-square) | **0.7260** | 0.8341 | 87.0% | 0.7404 | 0.7026 | 0.7285 |
-| 6 | **MiniMax-M4** | ![T2](https://img.shields.io/badge/-Tier_2-E0680E?style=flat-square) | **0.7175** | 0.8203 | 87.5% | 0.7065 | 0.7124 | 0.7451 |
-| 7 | **Hy4** | ![T2](https://img.shields.io/badge/-Tier_2-E0680E?style=flat-square) | **0.7071** | 0.8262 | 85.6% | 0.7152 | 0.7019 | 0.6985 |
-| 8 | **DeepSeek-V4.1-Flash-1017** | ![T2](https://img.shields.io/badge/-Tier_2-E0680E?style=flat-square) | **0.6973** | 0.8240 | 84.6% | 0.7098 | 0.6793 | 0.6964 |
-| 9 | **ERNIE-5.5-Flash-Preview** | ![T2](https://img.shields.io/badge/-Tier_2-E0680E?style=flat-square) | **0.6959** | 0.8129 | 85.6% | 0.6878 | 0.6775 | 0.7352 |
-| 10 | **MiMo-V2.6-Flash** | ![T3](https://img.shields.io/badge/-Tier_3-7B8E9B?style=flat-square) | **0.6563** | 0.7927 | 82.8% | 0.6849 | 0.6490 | 0.6109 |
-| 11 | **GLM-5.3-Flash** | ![T3](https://img.shields.io/badge/-Tier_3-7B8E9B?style=flat-square) | **0.6376** | 0.7771 | 82.0% | 0.6555 | 0.6263 | 0.6178 |
-| 12 | **Grok-4.7** | ![T3](https://img.shields.io/badge/-Tier_3-7B8E9B?style=flat-square) | **0.6076** | 0.7740 | 78.5% | 0.6603 | 0.5721 | 0.5525 |
-| 13 | **Kimi-K3** | ![T3](https://img.shields.io/badge/-Tier_3-7B8E9B?style=flat-square) | **0.5980** | 0.7598 | 78.7% | 0.6144 | 0.6018 | 0.5616 |
-| 14 | **GLM-5.3** | ![T3](https://img.shields.io/badge/-Tier_3-7B8E9B?style=flat-square) | **0.5893** | 0.7452 | 79.1% | 0.6211 | 0.5801 | 0.5401 |
-| 15 | **Gemini-3.8-Flash** | ![T3](https://img.shields.io/badge/-Tier_3-7B8E9B?style=flat-square) | **0.5583** | 0.7284 | 76.6% | 0.5932 | 0.5562 | 0.4941 |
-
-</div>
+<p align="center">
+  <img src="assets/leaderboard_layers.png" alt="MoMoBench Defect Retention and Six-Layer Tier Separation" width="100%" />
+</p>
 
 <details>
-<summary><b>View Full Six-Layer Score Breakdown (L1 · L2 · L3 · L4 · L6 · L7)</b></summary>
+<summary><b>View Copy-Paste Markdown Table (All 15 Models · Domains · Six Quality Layers)</b></summary>
 
 <br/>
 
-| # | Model | Final $T$ | Base $R$ | L1 Geom | L2 Visual | L3 Compl | L4 Struct | L6 Craft | L7 Motion |
-| ---: | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | GPT-6.2-Astra | **0.7602** | 0.8369 | 0.850 | **0.714** | 0.908 | 0.893 | 0.891 | 0.846 |
-| 2 | GPT-6.2-Sol | 0.7572 | **0.8438** | 0.872 | 0.704 | 0.914 | 0.911 | **0.896** | **0.856** |
-| 3 | GPT-6.1-Sol | 0.7460 | 0.8418 | 0.899 | 0.703 | 0.919 | 0.913 | 0.889 | 0.832 |
-| 4 | Claude Opus 5.5 | 0.7411 | 0.8311 | 0.878 | 0.682 | 0.907 | 0.910 | 0.874 | 0.846 |
-| 5 | DeepSeek-V4.1-Flash-1214 | 0.7260 | 0.8341 | 0.885 | 0.689 | **0.920** | **0.925** | 0.877 | 0.820 |
-| 6 | MiniMax-M4 | 0.7175 | 0.8203 | 0.853 | 0.678 | 0.908 | 0.894 | 0.877 | 0.830 |
-| 7 | Hy4 | 0.7071 | 0.8262 | 0.897 | 0.686 | 0.917 | 0.897 | 0.841 | 0.832 |
-| 8 | DeepSeek-V4.1-Flash-1017 | 0.6973 | 0.8240 | 0.892 | 0.672 | 0.907 | 0.912 | 0.861 | 0.826 |
-| 9 | ERNIE-5.5-Flash-Preview | 0.6959 | 0.8129 | 0.878 | 0.677 | 0.902 | 0.885 | 0.848 | 0.813 |
-| 10 | MiMo-V2.6-Flash | 0.6563 | 0.7927 | 0.889 | 0.646 | 0.886 | 0.860 | 0.787 | 0.826 |
-| 11 | GLM-5.3-Flash | 0.6376 | 0.7771 | 0.895 | 0.634 | 0.867 | 0.863 | 0.754 | 0.800 |
-| 12 | Grok-4.7 | 0.6076 | 0.7740 | 0.899 | 0.622 | 0.869 | 0.876 | 0.740 | 0.798 |
-| 13 | Kimi-K3 | 0.5980 | 0.7598 | **0.899** | 0.608 | 0.849 | 0.870 | 0.740 | 0.776 |
-| 14 | GLM-5.3 | 0.5893 | 0.7452 | 0.889 | 0.580 | 0.831 | 0.861 | 0.717 | 0.792 |
-| 15 | Gemini-3.8-Flash | 0.5583 | 0.7284 | 0.872 | 0.574 | 0.820 | 0.853 | 0.697 | 0.752 |
+| # | Model | Tier | Final $T$ | Base $R$ | $T/R$ | Env | Obj | Char | L1 Geom | L2 Visual | L3 Compl | L4 Struct | L6 Craft | L7 Motion |
+| ---: | :--- | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | GPT-6.2-Astra | Tier 1 | **0.7602** | 0.8369 | **90.8%** | 0.7518 | **0.7693** | 0.7645 | 0.850 | **0.714** | 0.908 | 0.893 | 0.891 | 0.846 |
+| 2 | GPT-6.2-Sol | Tier 1 | 0.7572 | **0.8438** | 89.7% | 0.7468 | 0.7488 | **0.7880** | 0.872 | 0.704 | 0.914 | 0.911 | **0.896** | **0.856** |
+| 3 | GPT-6.1-Sol | Tier 1 | 0.7460 | 0.8418 | 88.6% | **0.7572** | 0.7222 | 0.7551 | 0.899 | 0.703 | 0.919 | 0.913 | 0.889 | 0.832 |
+| 4 | Claude Opus 5.5 | Tier 1 | 0.7411 | 0.8311 | 89.2% | 0.7336 | 0.7327 | 0.7664 | 0.878 | 0.682 | 0.907 | 0.910 | 0.874 | 0.846 |
+| 5 | DeepSeek-V4.1-Flash-1214 | Tier 2 | 0.7260 | 0.8341 | 87.0% | 0.7404 | 0.7026 | 0.7285 | 0.885 | 0.689 | **0.920** | **0.925** | 0.877 | 0.820 |
+| 6 | MiniMax-M4 | Tier 2 | 0.7175 | 0.8203 | 87.5% | 0.7065 | 0.7124 | 0.7451 | 0.853 | 0.678 | 0.908 | 0.894 | 0.877 | 0.830 |
+| 7 | Hy4 | Tier 2 | 0.7071 | 0.8262 | 85.6% | 0.7152 | 0.7019 | 0.6985 | 0.897 | 0.686 | 0.917 | 0.897 | 0.841 | 0.832 |
+| 8 | DeepSeek-V4.1-Flash-1017 | Tier 2 | 0.6973 | 0.8240 | 84.6% | 0.7098 | 0.6793 | 0.6964 | 0.892 | 0.672 | 0.907 | 0.912 | 0.861 | 0.826 |
+| 9 | ERNIE-5.5-Flash-Preview | Tier 2 | 0.6959 | 0.8129 | 85.6% | 0.6878 | 0.6775 | 0.7352 | 0.878 | 0.677 | 0.902 | 0.885 | 0.848 | 0.813 |
+| 10 | MiMo-V2.6-Flash | Tier 3 | 0.6563 | 0.7927 | 82.8% | 0.6849 | 0.6490 | 0.6109 | 0.889 | 0.646 | 0.886 | 0.860 | 0.787 | 0.826 |
+| 11 | GLM-5.3-Flash | Tier 3 | 0.6376 | 0.7771 | 82.0% | 0.6555 | 0.6263 | 0.6178 | 0.895 | 0.634 | 0.867 | 0.863 | 0.754 | 0.800 |
+| 12 | Grok-4.7 | Tier 3 | 0.6076 | 0.7740 | 78.5% | 0.6603 | 0.5721 | 0.5525 | 0.899 | 0.622 | 0.869 | 0.876 | 0.740 | 0.798 |
+| 13 | Kimi-K3 | Tier 3 | 0.5980 | 0.7598 | 78.7% | 0.6144 | 0.6018 | 0.5616 | **0.899** | 0.608 | 0.849 | 0.870 | 0.740 | 0.776 |
+| 14 | GLM-5.3 | Tier 3 | 0.5893 | 0.7452 | 79.1% | 0.6211 | 0.5801 | 0.5401 | 0.889 | 0.580 | 0.831 | 0.861 | 0.717 | 0.792 |
+| 15 | Gemini-3.8-Flash | Tier 3 | 0.5583 | 0.7284 | 76.6% | 0.5932 | 0.5562 | 0.4941 | 0.872 | 0.574 | 0.820 | 0.853 | 0.697 | 0.752 |
 
 </details>
 
