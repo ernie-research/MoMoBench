@@ -1843,13 +1843,13 @@ function renderHumanSection() {
     + '<div class="sec-head"><div>'
     + '<div class="sec-eyebrow">Human Preferences</div>'
     + '<h2 class="sec-title">Blender Arena Blind Alignment Study</h2>'
-    + '<p class="sec-lead">Experts evaluate anonymous side-by-side deliveries using both the rendered animation video and an interactive 360° 3D GLB preview—covering ' + hp.n_tasks + " calibration tasks, 9 models, " + hp.n_pairs + " pairwise matchups, and " + hp.n_votes + " expert votes.</p>"
+    + '<p class="sec-lead">Human annotators evaluate anonymous side-by-side deliveries using both the rendered animation video and an interactive 360° 3D GLB preview—covering ' + hp.n_tasks + " calibration tasks, 9 models, " + hp.n_pairs + " pairwise matchups, and " + hp.n_votes + " human annotator votes.</p>"
     + "</div></div>"
     + '<div class="stat-strip">'
     + '<div class="stat-item"><div class="stat-num">' + hp.model_corr.spearman.toFixed(3) + '</div><div class="stat-label">Spearman ρ &amp; Kendall τ</div><div class="stat-sub">Perfect 36 / 36 concordant ordering across all 9 evaluated models</div></div>'
     + '<div class="stat-item"><div class="stat-num">' + hp.model_corr.pearson_bt.toFixed(3) + '</div><div class="stat-label">Pearson r vs. BT Elo</div><div class="stat-sub">Strong linear calibration between automated mean score and human Elo</div></div>'
     + '<div class="stat-item"><div class="stat-num">' + (hp.pairwise.rate * 100).toFixed(1) + '%</div><div class="stat-label">Pairwise Agreement</div><div class="stat-sub">Across 527 strict-majority pairs (ROC-AUC ' + hp.pairwise.auc.toFixed(3) + "; 7:0 unanimous " + (hp.pairwise.unanimous_7_0_rate * 100).toFixed(1) + "%)</div></div>"
-    + '<div class="stat-item"><div class="stat-num">' + (hiMargin.rate * 100).toFixed(1) + '%</div><div class="stat-label">High-Margin Agreement</div><div class="stat-sub">Matches human experts on ' + hiMargin.n + " pairs with auto score gap ≥ 0.20</div></div>"
+    + '<div class="stat-item"><div class="stat-num">' + (hiMargin.rate * 100).toFixed(1) + '%</div><div class="stat-label">High-Margin Agreement</div><div class="stat-sub">Matches human annotators on ' + hiMargin.n + " pairs with auto score gap ≥ 0.20</div></div>"
     + "</div>"
     + '<div class="hp-charts-row">'
     + '<div class="hp-block"><h3>Model-Level Alignment: Auto Score vs. Human BT Elo</h3><p class="hp-sub">Automated scores reproduce the human Bradley-Terry ranking with zero inversions.</p>' + buildScatterSvg(hp.ranking, hp.model_corr) + "</div>"
