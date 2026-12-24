@@ -1,7 +1,7 @@
 <div align="center">
   <img src="assets/logo.svg" alt="MoMoBench Logo" width="68" />
   <h1>MoMoBench</h1>
-  <p><b>Benchmarking Agentic 3D Modeling and Motion in Native Blender</b></p>
+  <p><b>Benchmarking LLMs on 3D Modeling and Motion in Native Blender</b></p>
 
   <p>
     <a href="https://ernie-research.github.io/MoMoBench/"><img src="https://img.shields.io/badge/Project_Page-MoMoBench-112532?style=flat-square" alt="Project Page" /></a>
@@ -41,27 +41,27 @@
 
 ## Why MoMoBench?
 
-Tool-using LLMs can now write Blender Python scripts that look close to studio-grade assets from a single curated camera angle. Yet when those native `.blend` projects are opened and played across their animation timelines, **70.7% of 4,545 deliveries** across 15 frontier models fail at least one defect check—even among top-ranked Tier 1 systems (`GPT-6.2-Astra`, `GPT-6.2-Sol`, `Claude Opus 5.5`), where high aesthetic scores routinely hide severe rigid-body interpenetration, 82× skeletal skinning tears, or backward-bending joints.
+Tool-using LLMs can now write Blender Python scripts that look close to studio-grade assets from a single curated camera angle. Yet when those native `.blend` projects are opened and played across their animation timelines, **70.7% of 4,545 deliveries** across 15 frontier LLMs fail at least one defect check—even among top-tier LLMs, where high aesthetic scores routinely hide severe rigid-body interpenetration, 82× skeletal skinning tears, or backward-bending joints.
 
 <table>
   <tr>
     <td align="center" width="50%">
       <img src="assets/fail_01_astra_g35_clip.gif" alt="GPT-6.2-Astra Infiniti G35 Rigid-Body Clipping" width="100%" /><br/>
-      <sub><b>GPT-6.2-Astra · Rigid-Body Interpenetration</b> (<code>R = 0.820 → T = 0.615</code>)<br/>X-ray PiP reveals Car A's hood piercing straight through Car B's cabin and windshield.</sub>
+      <sub><b>GPT-6.2-Astra · Rigid-Body Interpenetration</b> · <code>R = 0.820 → T = 0.615</code><br/>X-ray PiP reveals Car A's hood piercing straight through Car B's cabin and windshield.</sub>
     </td>
     <td align="center" width="50%">
       <img src="assets/fail_02_sol_l200_clip.gif" alt="GPT-6.2-Sol Mitsubishi L200 Side Clipping" width="100%" /><br/>
-      <sub><b>GPT-6.2-Sol · Side-by-Side Seam Clipping</b> (<code>R = 0.876 → T = 0.482</code>)<br/>X-ray PiP exposes mirrors, A-pillars, doors, and fenders slicing along the centerline.</sub>
+      <sub><b>GPT-6.2-Sol · Side-by-Side Seam Clipping</b> · <code>R = 0.876 → T = 0.482</code><br/>X-ray PiP exposes mirrors, A-pillars, doors, and fenders slicing along the centerline.</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
       <img src="assets/fail_03_opus55_skin_tear.gif" alt="Claude Opus 5.5 Armor 82x Skinning Tear" width="100%" /><br/>
-      <sub><b>Claude Opus 5.5 · 82× Belt Skinning Tear</b> (<code>R = 0.902 → T = 0.575</code>)<br/>Crouch close-up exposes waist belt straps exploding into spikes at 82× edge stretch.</sub>
+      <sub><b>Claude Opus 5.5 · 82× Belt Skinning Tear</b> · <code>R = 0.902 → T = 0.575</code><br/>Crouch close-up exposes waist belt straps exploding into spikes at 82× edge stretch.</sub>
     </td>
     <td align="center" width="50%">
       <img src="assets/fail_04_sol_elbow_inv.gif" alt="GPT-6.2-Sol Bronze Hunter Elbow Inversion" width="100%" /><br/>
-      <sub><b>GPT-6.2-Sol · Backward Elbow Inversion</b> (<code>R = 0.837 → T = 0.569</code>)<br/>Anatomy probe catches the hunter's right elbow bending backward &gt;35° across all 120 frames.</sub>
+      <sub><b>GPT-6.2-Sol · Backward Elbow Inversion</b> · <code>R = 0.837 → T = 0.569</code><br/>Anatomy probe catches the hunter's right elbow bending backward &gt;35° across all 120 frames.</sub>
     </td>
   </tr>
 </table>
@@ -72,7 +72,7 @@ Tool-using LLMs can now write Blender Python scripts that look close to studio-g
   <sub><i>Six additional visually plausible deliveries caught across all three domains where high base quality scores <code>R</code> drop sharply to final scores <code>T</code> after defect penalties.</i></sub>
 </p>
 
-> **MoMoBench** evaluates end-to-end 3D production readiness strictly from submitted deliverables—native `final.blend` scenes and `.mp4` showcase videos—without assuming a single reference mesh or reading agent trajectories.
+> **MoMoBench** evaluates LLMs' capability to build animated native Blender projects from natural-language briefs strictly from submitted deliverables—native *final.blend* scenes and `.mp4` showcase videos—without assuming a reference mesh or reading execution traces.
 
 ---
 
@@ -131,43 +131,43 @@ Full 303-task evaluation across **15 frontier models with dedicated agent harnes
 </p>
 
 <p align="center">
-  <img src="assets/leaderboard_layers.png" alt="MoMoBench Defect Retention and Six-Layer Tier Separation" width="100%" />
+  <img src="assets/leaderboard_layers.png" alt="MoMoBench Defect Retention and Six-Layer Capability Profile" width="100%" />
 </p>
 
 <details>
-<summary><b>View Copy-Paste Markdown Table (All 15 Models · Domains · Six Quality Layers)</b></summary>
+<summary><b>View Copy-Paste Markdown Table · All 15 Models, Domains, and Six Quality Layers</b></summary>
 
 <br/>
 
-| # | Model | Tier | Final $T$ | Base $R$ | $T/R$ | Env | Obj | Char | L1 Geom | L2 Visual | L3 Compl | L4 Struct | L6 Craft | L7 Motion |
+| # | Model | Effort | Final $T$ | Base $R$ | $T/R$ | Env | Obj | Char | L1 Geom | L2 Visual | L3 Compl | L4 Struct | L6 Craft | L7 Motion |
 | ---: | :--- | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | GPT-6.2-Astra | Tier 1 | **0.7602** | 0.8369 | **90.8%** | 0.7518 | **0.7693** | 0.7645 | 0.850 | **0.714** | 0.908 | 0.893 | 0.891 | 0.846 |
-| 2 | GPT-6.2-Sol | Tier 1 | 0.7572 | **0.8438** | 89.7% | 0.7468 | 0.7488 | **0.7880** | 0.872 | 0.704 | 0.914 | 0.911 | **0.896** | **0.856** |
-| 3 | GPT-6.1-Sol | Tier 1 | 0.7460 | 0.8418 | 88.6% | **0.7572** | 0.7222 | 0.7551 | 0.899 | 0.703 | 0.919 | 0.913 | 0.889 | 0.832 |
-| 4 | Claude Opus 5.5 | Tier 1 | 0.7411 | 0.8311 | 89.2% | 0.7336 | 0.7327 | 0.7664 | 0.878 | 0.682 | 0.907 | 0.910 | 0.874 | 0.846 |
-| 5 | DeepSeek-V4.1-Flash-1214 | Tier 2 | 0.7260 | 0.8341 | 87.0% | 0.7404 | 0.7026 | 0.7285 | 0.885 | 0.689 | **0.920** | **0.925** | 0.877 | 0.820 |
-| 6 | MiniMax-M4 | Tier 2 | 0.7175 | 0.8203 | 87.5% | 0.7065 | 0.7124 | 0.7451 | 0.853 | 0.678 | 0.908 | 0.894 | 0.877 | 0.830 |
-| 7 | Hy4 | Tier 2 | 0.7071 | 0.8262 | 85.6% | 0.7152 | 0.7019 | 0.6985 | 0.897 | 0.686 | 0.917 | 0.897 | 0.841 | 0.832 |
-| 8 | DeepSeek-V4.1-Flash-1017 | Tier 2 | 0.6973 | 0.8240 | 84.6% | 0.7098 | 0.6793 | 0.6964 | 0.892 | 0.672 | 0.907 | 0.912 | 0.861 | 0.826 |
-| 9 | ERNIE-5.5-Flash-Preview | Tier 2 | 0.6959 | 0.8129 | 85.6% | 0.6878 | 0.6775 | 0.7352 | 0.878 | 0.677 | 0.902 | 0.885 | 0.848 | 0.813 |
-| 10 | MiMo-V2.6-Flash | Tier 3 | 0.6563 | 0.7927 | 82.8% | 0.6849 | 0.6490 | 0.6109 | 0.889 | 0.646 | 0.886 | 0.860 | 0.787 | 0.826 |
-| 11 | GLM-5.3-Flash | Tier 3 | 0.6376 | 0.7771 | 82.0% | 0.6555 | 0.6263 | 0.6178 | 0.895 | 0.634 | 0.867 | 0.863 | 0.754 | 0.800 |
-| 12 | Grok-4.7 | Tier 3 | 0.6076 | 0.7740 | 78.5% | 0.6603 | 0.5721 | 0.5525 | 0.899 | 0.622 | 0.869 | 0.876 | 0.740 | 0.798 |
-| 13 | Kimi-K3 | Tier 3 | 0.5980 | 0.7598 | 78.7% | 0.6144 | 0.6018 | 0.5616 | **0.899** | 0.608 | 0.849 | 0.870 | 0.740 | 0.776 |
-| 14 | GLM-5.3 | Tier 3 | 0.5893 | 0.7452 | 79.1% | 0.6211 | 0.5801 | 0.5401 | 0.889 | 0.580 | 0.831 | 0.861 | 0.717 | 0.792 |
-| 15 | Gemini-3.8-Flash | Tier 3 | 0.5583 | 0.7284 | 76.6% | 0.5932 | 0.5562 | 0.4941 | 0.872 | 0.574 | 0.820 | 0.853 | 0.697 | 0.752 |
+| 1 | GPT-6.2-Astra | xhigh | **0.7602** | 0.8369 | **90.8%** | 0.7518 | **0.7693** | 0.7645 | 0.850 | **0.714** | 0.908 | 0.893 | 0.891 | 0.846 |
+| 2 | GPT-6.2-Sol | xhigh | 0.7572 | **0.8438** | 89.7% | 0.7468 | 0.7488 | **0.7880** | 0.872 | 0.704 | 0.914 | 0.911 | **0.896** | **0.856** |
+| 3 | GPT-6.1-Sol | xhigh | 0.7460 | 0.8418 | 88.6% | **0.7572** | 0.7222 | 0.7551 | 0.899 | 0.703 | 0.919 | 0.913 | 0.889 | 0.832 |
+| 4 | Claude Opus 5.5 | xhigh | 0.7411 | 0.8311 | 89.2% | 0.7336 | 0.7327 | 0.7664 | 0.878 | 0.682 | 0.907 | 0.910 | 0.874 | 0.846 |
+| 5 | DeepSeek-V4.1-Flash-1214 | max | 0.7260 | 0.8341 | 87.0% | 0.7404 | 0.7026 | 0.7285 | 0.885 | 0.689 | **0.920** | **0.925** | 0.877 | 0.820 |
+| 6 | MiniMax-M4 | max | 0.7175 | 0.8203 | 87.5% | 0.7065 | 0.7124 | 0.7451 | 0.853 | 0.678 | 0.908 | 0.894 | 0.877 | 0.830 |
+| 7 | Hy4 | max | 0.7071 | 0.8262 | 85.6% | 0.7152 | 0.7019 | 0.6985 | 0.897 | 0.686 | 0.917 | 0.897 | 0.841 | 0.832 |
+| 8 | DeepSeek-V4.1-Flash-1017 | max | 0.6973 | 0.8240 | 84.6% | 0.7098 | 0.6793 | 0.6964 | 0.892 | 0.672 | 0.907 | 0.912 | 0.861 | 0.826 |
+| 9 | ERNIE-5.5-Flash-Preview | max | 0.6959 | 0.8129 | 85.6% | 0.6878 | 0.6775 | 0.7352 | 0.878 | 0.677 | 0.902 | 0.885 | 0.848 | 0.813 |
+| 10 | MiMo-V2.6-Flash | max | 0.6563 | 0.7927 | 82.8% | 0.6849 | 0.6490 | 0.6109 | 0.889 | 0.646 | 0.886 | 0.860 | 0.787 | 0.826 |
+| 11 | GLM-5.3-Flash | max | 0.6376 | 0.7771 | 82.0% | 0.6555 | 0.6263 | 0.6178 | 0.895 | 0.634 | 0.867 | 0.863 | 0.754 | 0.800 |
+| 12 | Grok-4.7 | max | 0.6076 | 0.7740 | 78.5% | 0.6603 | 0.5721 | 0.5525 | 0.899 | 0.622 | 0.869 | 0.876 | 0.740 | 0.798 |
+| 13 | Kimi-K3 | default | 0.5980 | 0.7598 | 78.7% | 0.6144 | 0.6018 | 0.5616 | **0.899** | 0.608 | 0.849 | 0.870 | 0.740 | 0.776 |
+| 14 | GLM-5.3 | max | 0.5893 | 0.7452 | 79.1% | 0.6211 | 0.5801 | 0.5401 | 0.889 | 0.580 | 0.831 | 0.861 | 0.717 | 0.792 |
+| 15 | Gemini-3.8-Flash | max | 0.5583 | 0.7284 | 76.6% | 0.5932 | 0.5562 | 0.4941 | 0.872 | 0.574 | 0.820 | 0.853 | 0.697 | 0.752 |
 
 </details>
 
 <p align="center">
-  Explore interactive 360° 3D models, animations, and side-by-side failure inspections on the <a href="https://ernie-research.github.io/MoMoBench/"><b>MoMoBench Project Page</b></a>.
+  Explore interactive 360° 3D models, animations, and side-by-side failure inspections on the <a href="https://ernie-research.github.io/MoMoBench/"><b>Project Page</b></a> or <a href="https://ernie.baidu.com/momobench/"><b>CN Mirror</b></a>.
 </p>
 
 ---
 
 ## Human Calibration
 
-We calibrated the multi-layer verifier against **5,292 blind human annotator votes** over **756 anonymous pairs** covering **189 deliveries**, where seven human annotators inspected each submission's animation video alongside an interactive 360° GLB model. Automated rankings recover the exact annotator Bradley-Terry ordering at **Spearman $\rho = 1.000$** and **Pearson $r = 0.961$**, reaching **81.8%** pairwise agreement and **0.911 ROC-AUC** against human consensus.
+We calibrated the multi-layer verifier against **5,292 blind human annotator votes** over **756 anonymous pairs** covering **189 deliveries**, where seven human annotators inspected each submission's animation video alongside an interactive 360° GLB model. Automated scoring reaches **81.8%** pairwise agreement and **0.911 ROC-AUC** against human consensus, with **Pearson $r = 0.961$** against annotator Bradley-Terry scores.
 
 <p align="center">
   <img src="assets/human_alignment.png" alt="Human Annotator Calibration Study" width="100%" />
@@ -188,15 +188,15 @@ python scripts/download_dataset.py --out ./data/momobench_tasks
 
 ### 2. Format Task Prompts & Generate Submissions
 
-Use `scripts/format_prompt.py` to generate the exact standardized agent prompt (including the Deliverables, Animation, and Blender 5.0.1 tool contract) for any task:
+Use `scripts/format_prompt.py` to generate the exact standardized prompt with the Deliverables, Animation, and Blender 5.0.1 tool contract for any task:
 
 ```bash
 python scripts/format_prompt.py --dataset-dir ./data/momobench_tasks --task q00081
 ```
 
-Save each task's outputs from your model or agent under `submissions/my_agent/<task_id>/` containing at least `final.blend` and the rendered `.mp4` showcase video.
+Save each task's outputs under `submissions/my_model/<task_id>/` containing at least *final.blend* and the rendered `.mp4` showcase video.
 
-### 3. Pull the Prebuilt Verifier Container (or Build from Source)
+### 3. Pull or Build the Verifier Container
 
 The official verifier image comes preinstalled with **Blender 5.0.1**, CPU PyTorch, **SigLIP-2**, and **DINOv2** for zero-setup offline reproducibility:
 
@@ -210,7 +210,7 @@ docker build -f docker/Dockerfile -t ghcr.io/ernie-research/momobench-verifier:l
 
 ### 4. Configure a Visual Judge Endpoint
 
-MoMoBench uses an Anthropic Messages API compatible endpoint (`/v1/messages`) for 5-vote visual judging:
+MoMoBench uses an Anthropic Messages API compatible `/v1/messages` endpoint for 5-vote visual judging:
 
 ```bash
 export MOMOBENCH_JUDGE_BASE_URL="https://your-messages-api-endpoint"
@@ -221,7 +221,7 @@ export MOMOBENCH_VOTES=5
 
 ### 5. Evaluate Submissions & Summarize Scores
 
-Each task submission directory should contain the native `final.blend` project file and accompanying `.mp4` showcase video:
+Each task submission directory should contain the native *final.blend* project file and accompanying `.mp4` showcase video:
 
 ```bash
 # Single task inside the verifier container
