@@ -41,12 +41,35 @@
 
 ## Why MoMoBench?
 
-Tool-using LLMs can now write Blender Python scripts that look close to studio-grade assets from a single curated camera angle. Yet when those native `.blend` projects are opened and played across their animation timelines, **70.7% of 4,545 deliveries** across 15 frontier models fail at least one defect check—exposing 90° off-axis wheel tumbling, top-drives piercing steel braces, mis-skinned robotic hoses stretching and floating, coplanar hood z-fight flicker, hands poking into thighs with twisted elbows, or backward-bending joints.
+Tool-using LLMs can now write Blender Python scripts that look close to studio-grade assets from a single curated camera angle. Yet when those native `.blend` projects are opened and played across their animation timelines, **70.7% of 4,545 deliveries** across 15 frontier models fail at least one defect check—even among top-ranked Tier 1 systems (`GPT-6.2-Astra`, `GPT-6.2-Sol`, `Claude Opus 5.5`), where high aesthetic scores routinely hide severe rigid-body interpenetration, 82× skeletal skinning tears, or backward-bending joints.
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/fail_01_astra_g35_clip.gif" alt="GPT-6.2-Astra Infiniti G35 Rigid-Body Clipping" width="100%" /><br/>
+      <sub><b>GPT-6.2-Astra · Rigid-Body Interpenetration</b> (<code>R = 0.820 → T = 0.615</code>)<br/>X-ray PiP reveals Car A's hood piercing straight through Car B's cabin and windshield.</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/fail_02_sol_l200_clip.gif" alt="GPT-6.2-Sol Mitsubishi L200 Side Clipping" width="100%" /><br/>
+      <sub><b>GPT-6.2-Sol · Side-by-Side Seam Clipping</b> (<code>R = 0.876 → T = 0.482</code>)<br/>X-ray PiP exposes mirrors, A-pillars, doors, and fenders slicing along the centerline.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/fail_03_opus55_skin_tear.gif" alt="Claude Opus 5.5 Armor 82x Skinning Tear" width="100%" /><br/>
+      <sub><b>Claude Opus 5.5 · 82× Belt Skinning Tear</b> (<code>R = 0.902 → T = 0.575</code>)<br/>Crouch close-up exposes waist belt straps exploding into spikes at 82× edge stretch.</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/fail_04_sol_elbow_inv.gif" alt="GPT-6.2-Sol Bronze Hunter Elbow Inversion" width="100%" /><br/>
+      <sub><b>GPT-6.2-Sol · Backward Elbow Inversion</b> (<code>R = 0.837 → T = 0.569</code>)<br/>Anatomy probe catches the hunter's right elbow bending backward &gt;35° across all 120 frames.</sub>
+    </td>
+  </tr>
+</table>
 
 <p align="center">
   <img src="assets/failures_overview.png" alt="Six Real Caught Production Failures" width="76%" />
   <br/>
-  <sub><i>Six visually plausible deliveries caught across all three domains where high base quality scores <code>R</code> drop sharply to final scores <code>T</code> after defect penalties.</i></sub>
+  <sub><i>Six additional visually plausible deliveries caught across all three domains where high base quality scores <code>R</code> drop sharply to final scores <code>T</code> after defect penalties.</i></sub>
 </p>
 
 > **MoMoBench** evaluates end-to-end 3D production readiness strictly from submitted deliverables—native `final.blend` scenes and `.mp4` showcase videos—without assuming a single reference mesh or reading agent trajectories.
