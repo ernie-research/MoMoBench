@@ -5,9 +5,11 @@
 
   <p>
     <a href="https://ernie-research.github.io/MoMoBench/"><img src="https://img.shields.io/badge/Project_Page-MoMoBench-112532?style=flat-square" alt="Project Page" /></a>
+    <a href="https://ernie.baidu.com/momobench/"><img src="https://img.shields.io/badge/CN-Mirror-E0680E?style=flat-square" alt="CN Mirror" /></a>
+    <a href="https://github.com/ernie-research/MoMoBench/blob/main/paper/MoMoBench.pdf"><img src="https://img.shields.io/badge/Paper-PDF-B31B1B?style=flat-square" alt="Paper PDF" /></a>
     <a href="https://huggingface.co/datasets/ernie-research/MoMoBench"><img src="https://img.shields.io/badge/Hugging_Face-Dataset-E0680E?style=flat-square&logo=huggingface&logoColor=white" alt="Hugging Face Dataset" /></a>
     <a href="https://github.com/ernie-research/MoMoBench/pkgs/container/momobench-verifier"><img src="https://img.shields.io/badge/Docker-GHCR_Verifier-112532?style=flat-square&logo=docker&logoColor=white" alt="Docker Image" /></a>
-    <img src="https://img.shields.io/badge/Blender-5.0.1-F4B044?style=flat-square&logo=blender&logoColor=112532" alt="Blender 5.0.1" />
+    <a href="https://www.blender.org/"><img src="https://img.shields.io/badge/Blender-5.0.1-F4B044?style=flat-square&logo=blender&logoColor=112532" alt="Blender 5.0.1" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-284B63?style=flat-square" alt="License" /></a>
   </p>
 
@@ -269,6 +271,8 @@ MoMoBench/
 │   ├── run_eval.py                # Single-task or batch evaluation runner
 │   └── summarize_results.py       # Aggregate scored outputs into leaderboard stats
 ├── docs/                          # Static Project Page hosted on GitHub Pages
+├── paper/
+│   └── MoMoBench.pdf              # Full technical paper PDF
 └── assets/                        # Brand logo and unified editorial charts
 ```
 
