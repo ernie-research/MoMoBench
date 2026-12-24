@@ -267,8 +267,7 @@ def call_vlm(model, qid, imgs, user_text, runid, retries=4, system=None,
             headers={"Authorization": "Bearer " + sk, "x-api-key": sk, "anthropic-version": "2023-06-01", "Content-Type": "application/json",
                      "Accept": "text/event-stream"})
         try:
-            # B3_JUDGE_TIMEOUT: per-request read timeout. Default 300 s (direct neo streams). The RLE verifier image
-            # sets 14400: the 8220 gateway buffers the SSE stream, so the first byte only arrives when generation ends.
+            # Per-request read timeout, defaulting to 300 s; override via MOMOBENCH_JUDGE_TIMEOUT if a proxy buffers SSE streams.
             r = urllib.request.urlopen(req, timeout=int(os.environ.get("MOMOBENCH_JUDGE_TIMEOUT") or os.environ.get("B3_JUDGE_TIMEOUT", "300")))
             out, _u = [], {}
             for raw in r:
