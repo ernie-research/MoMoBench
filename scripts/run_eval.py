@@ -39,7 +39,7 @@ def main():
     parser.add_argument("--dataset-dir", required=True, help="Directory containing qXXXXX task folders.")
     parser.add_argument("--submissions-dir", required=True, help="Directory containing qXXXXX/final.blend submissions.")
     parser.add_argument("--output-dir", required=True, help="Directory to write verification outputs.")
-    parser.add_argument("--docker-image", default="ghcr.io/ernie-research/momobench-verifier:latest")
+    parser.add_argument("--docker-image", default="ghcr.io/shawnjoeng/momobench-verifier:latest")
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--tasks", nargs="*", help="Optional subset of task IDs to evaluate.")
     args = parser.parse_args()

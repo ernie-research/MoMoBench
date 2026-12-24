@@ -8,7 +8,7 @@
     <a href="https://ernie.baidu.com/momobench/"><img src="https://img.shields.io/badge/CN-Mirror-E0680E?style=flat-square" alt="CN Mirror" /></a>
     <a href="https://github.com/ernie-research/MoMoBench/blob/main/paper/MoMoBench.pdf"><img src="https://img.shields.io/badge/Paper-PDF-B31B1B?style=flat-square" alt="Paper PDF" /></a>
     <a href="https://huggingface.co/datasets/ernie-research/MoMoBench"><img src="https://img.shields.io/badge/Hugging_Face-Dataset-E0680E?style=flat-square&logo=huggingface&logoColor=white" alt="Hugging Face Dataset" /></a>
-    <a href="https://github.com/ernie-research/MoMoBench/pkgs/container/momobench-verifier"><img src="https://img.shields.io/badge/Docker-GHCR_Verifier-112532?style=flat-square&logo=docker&logoColor=white" alt="Docker Image" /></a>
+    <a href="https://github.com/users/ShawnJoeng/packages/container/package/momobench-verifier"><img src="https://img.shields.io/badge/Docker-GHCR_Verifier-112532?style=flat-square&logo=docker&logoColor=white" alt="Docker Image" /></a>
     <a href="https://www.blender.org/"><img src="https://img.shields.io/badge/Blender-5.0.1-F4B044?style=flat-square&logo=blender&logoColor=112532" alt="Blender 5.0.1" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-284B63?style=flat-square" alt="License" /></a>
   </p>
@@ -204,10 +204,10 @@ The official verifier image comes preinstalled with **Blender 5.0.1**, CPU PyTor
 
 ```bash
 # Recommended: pull the prebuilt image from GitHub Container Registry
-docker pull ghcr.io/ernie-research/momobench-verifier:latest
+docker pull ghcr.io/shawnjoeng/momobench-verifier:latest
 
 # Or build locally from docker/Dockerfile
-docker build -f docker/Dockerfile -t ghcr.io/ernie-research/momobench-verifier:latest .
+docker build -f docker/Dockerfile -t ghcr.io/shawnjoeng/momobench-verifier:latest .
 ```
 
 ### 4. Configure a Visual Judge Endpoint
@@ -235,14 +235,14 @@ docker run --rm \
   -v "$(pwd)/data/momobench_tasks/tasks/q00081:/tests/dataset:ro" \
   -v "$(pwd)/submissions/my_agent/q00081:/workspace/exports:ro" \
   -v "$(pwd)/outputs/my_agent/q00081:/logs/verifier" \
-  ghcr.io/ernie-research/momobench-verifier:latest
+  ghcr.io/shawnjoeng/momobench-verifier:latest
 
 # Batch evaluation across all 303 tasks
 python scripts/run_eval.py \
   --dataset-dir ./data/momobench_tasks \
   --submissions-dir ./submissions/my_agent \
   --output-dir ./outputs/my_agent \
-  --docker-image ghcr.io/ernie-research/momobench-verifier:latest \
+  --docker-image ghcr.io/shawnjoeng/momobench-verifier:latest \
   --workers 4
 
 # Aggregate results into summary JSON
