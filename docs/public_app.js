@@ -429,7 +429,7 @@ async function initHeroScene() {
   })(performance.now());
 }
 
-/* ============ 2. SHOWCASE (6 CURATED TASKS WITH PER-CARD 13-MODEL SWITCHER, NO SCORES) ============ */
+/* ============ 2. SHOWCASE (6 CURATED TASKS WITH PER-CARD 15-MODEL SWITCHER, NO SCORES) ============ */
 let scState = [];   // [{ model, mode }] per showcase slot
 
 const _glbPrefetched = new Set();
